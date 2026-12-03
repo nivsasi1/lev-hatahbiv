@@ -27,7 +27,7 @@ export const customerMessage = (o: Order) => {
   if (o.delivery === "mail") {
     return `${hi}\nההזמנה שלך (${code}) נשלחה בדואר רשום.\nמספר מעקב: `;
   }
-  return `${hi}\nההזמנה שלך (${code}) יצאה אליך במשלוח עד הבית, ובדרך כלל מגיעה תוך ${store.courierEta}.\nתודה שקנית אצלנו!`;
+  return `${hi}\nההזמנה שלך (${code}) יצאה אליך במשלוח עד הבית, ובדרך כלל מגיעה ${store.courierEta}.\nתודה שקנית אצלנו!`;
 };
 
 export const customerWaLink = (o: Order) => {

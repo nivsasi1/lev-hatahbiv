@@ -186,7 +186,7 @@ export const ThankYouPage = () => {
             <section className="ty-card ty-next">
               <h2>משלוח עד הבית</h2>
               <p>
-                ההזמנה תגיע אליכם תוך {store.courierEta}, ונעדכן בוואטסאפ כשהיא יוצאת.
+                ההזמנה תגיע אליכם {store.courierEta}, ונעדכן בוואטסאפ כשהיא יוצאת.
               </p>
             </section>
           ) : (

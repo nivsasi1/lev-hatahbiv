@@ -39,7 +39,7 @@ const recentPendingPayment = (): boolean => {
 
 const deliveryOptions = [
   { id: "pickup", title: "איסוף עצמי מהחנות", note: `${store.address} · נעדכן בוואטסאפ כשההזמנה מוכנה`, price: 0 },
-  { id: "courier", title: "משלוח עד הבית", note: store.courierEta, price: COURIER_PRICE },
+  { id: "courier", title: "משלוח עד הבית", note: `מגיע ${store.courierEta}`, price: COURIER_PRICE },
   // registered mail was dropped 2026-10 — old orders still carry delivery "mail"
 ];
 
