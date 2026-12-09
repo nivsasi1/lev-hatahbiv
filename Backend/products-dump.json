@@ -77167,5 +77167,26 @@
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.214Z",
     "updatedAt": "2026-12-09T10:52:24.215Z"
+  },
+  {
+    "_id": "6b1971c2a2537b3d806f4bea",
+    "name": "דבק לחמר פולימרי",
+    "price": 32.2,
+    "salePercentage": 0,
+    "isAvailable": true,
+    "noCoupon": false,
+    "isActive": true,
+    "description": "דבק המיועד לאפייה בתנור ויוצר חיבור חזק במיוחד בין חלקי חימר פולימרי בלי לעוות את הצורה או הפרטים העדינים שלהם.",
+    "category": "חומרי יצירה",
+    "sub_cat": "דבקים",
+    "third_level": "כללי",
+    "img": "1796829393947-66fc9a02.jpg",
+    "variantLabel": "",
+    "variants": [],
+    "sku": "",
+    "searchKeywords": "",
+    "createdAt": "2026-12-09T15:20:34.585Z",
+    "updatedAt": "2026-12-09T15:20:34.585Z",
+    "__v": 0
   }
 ]
