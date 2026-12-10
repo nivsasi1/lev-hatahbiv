@@ -75788,10 +75788,10 @@
   {
     "_id": "6b1930b6dd6998b42ac5daad",
     "name": "ג'ל גרגירי שקוף GOLDEN Clear Granular Gel 8 oz (237 מ\"ל)",
-    "price": 50,
+    "price": 79.9,
     "salePercentage": 0,
     "isAvailable": true,
-    "isActive": false,
+    "isActive": true,
     "description": "<p dir=\"rtl\">ג'ל גרגירי שקוף (Clear Granular Gel) עשוי מוצקים אקריליים גרגיריים. הוא בעל שקיפות מצוינת ועמידות, מרקם גס ומתייבש שקוף למחצה. אפשר להשתמש בו להרחבת הצבע ולהוספת מרקם בלי לשנות את הגוון.</p><p dir=\"rtl\"><strong>גודל:</strong> 8 oz (237 מ\"ל), צנצנת.</p>",
     "category": "צבעים לאמנות",
     "sub_cat": "מדיומים לציור",
@@ -75801,7 +75801,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Clear Granular Gel, 8oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.212Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T14:12:13.626Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5daae",
