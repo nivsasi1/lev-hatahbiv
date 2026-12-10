@@ -77291,19 +77291,22 @@
   {
     "_id": "6b1b1b3e191bf6345382cd2e",
     "name": "דבק לחימר פולימרי Sculpey Oven-Bake Clay Adhesive 2 oz (59 מ\"ל)",
-    "price": 50,
+    "price": 32.2,
     "salePercentage": 0,
     "isAvailable": true,
     "isActive": true,
-    "description": "<p dir=\"rtl\">דבק לחימר פולימרי לאפייה של Sculpey (Oven-Bake Clay Adhesive, בעבר Bake & Bond), בנפח 2 fl oz (כ-59 מ\"ל). יוצר קשר חזק במיוחד בין שני חלקי חימר פולימרי. אפשר להדביק חימר גולמי לחימר גולמי, חימר גולמי לחימר אפוי, וחימר אפוי לחימר אפוי.</p><p dir=\"rtl\">אפשר להשתמש בו גם להדבקת חימר למשטחים נקבוביים כמו עץ או נייר. חלקי חימר מתחברים בלחץ קל, כך שאין עיוות של הצורות ושל הפרטים העדינים. מכסה בורג מאפשר שליטה מדויקת בזרימה.</p><p dir=\"rtl\"><strong>הוראות אפייה:</strong> חובה לאפות כדי שהדבק יתקשה, ב-130 מעלות צלזיוס (275 מעלות פרנהייט) למשך 30 דקות. פריטי עץ ופפייה-משה יש לאפות מראש ב-130 מעלות למשך 15 דקות לפני מריחת הדבק.</p>",
-    "category": "מקרמה וטריקו",
-    "sub_cat": "כללי",
-    "third_level": "כללי",
+    "description": "<p dir=\"rtl\">דבק לחימר פולימרי לאפייה של Sculpey (Oven-Bake Clay Adhesive, בעבר Bake & Bond), בנפח 2 fl oz (כ-59 מ\"ל). יוצר קשר חזק במיוחד בין שני חלקי חימר פולימרי. אפשר להדביק חימר גולמי לחימר גולמי, חימר גולמי לחימר אפוי, וחימר אפוי לחימר אפוי.</p><p dir=\"rtl\">אפשר להשתמש בו גם להדבקת חימר למשטחים נקבוביים כמו עץ או נייר. חלקי חימר מתחברים בלחץ קל, כך שאין עיוות של הצורות ושל הפרטים העדינים. מכסה בורג מאפשר שליטה מדויקת בזרימה.</p><p dir=\"rtl\"><strong>הוראות אפייה:</strong> חובה לאפות כדי שהדבק יתקשה, ב-130 מעלות צלזיוס (275 מעלות פרנהייט) למשך 30 דקות. </p>",
+    "category": "חומרי יצירה",
+    "sub_cat": "פיסול",
+    "third_level": "",
     "img": "https://www.sculpey.com/cdn/shop/files/ABB02_SLEEVE_FRONT_1000X1000_cd6de676-92d8-4fff-ac0f-122693240986.jpg?v=1781546309&width=1200;https://www.sculpey.com/cdn/shop/files/ABB02_SLEEVE_BACK_1000X1000_1f3f801b-377f-41ef-884a-c22f57569fd1.jpg?v=1781546309&width=1200;https://www.sculpey.com/cdn/shop/files/ABB02_BOTTLE_1000X1000_77f688d0-8edd-4f6d-8c31-7006b5b3d2c5.jpg?v=1781546309&width=1200",
     "sku": "",
     "searchKeywords": "סקולפי, Sculpey, דבק לחימר, חימר פולימרי, Bake & Bond, Oven-Bake Clay Adhesive, דבק לאפייה",
     "__v": 0,
     "createdAt": "2026-12-10T21:35:58.992Z",
-    "updatedAt": "2026-12-10T21:35:58.992Z"
+    "updatedAt": "2026-12-10T21:41:25.153Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   }
 ]
