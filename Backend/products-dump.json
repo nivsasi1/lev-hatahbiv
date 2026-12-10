@@ -8090,12 +8090,12 @@
     "visible": true,
     "discountMode": "PERCENT",
     "discountValue": 0,
-    "isAvailable": true,
+    "isAvailable": false,
     "category": "חומרי יצירה",
     "sub_cat": "פיסול",
     "third_level": "חימר פולימרי - Super Scalpy",
     "searchKeywords": "Sculpey, סקאלפי",
-    "updatedAt": "2026-09-16T14:19:54.857Z",
+    "updatedAt": "2026-12-10T14:07:57.661Z",
     "noCoupon": true
   },
   {
