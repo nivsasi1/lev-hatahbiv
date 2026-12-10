@@ -76931,7 +76931,7 @@
     "price": 79.9,
     "salePercentage": 0,
     "isAvailable": true,
-    "isActive": false,
+    "isActive": true,
     "description": "<p dir=\"rtl\">ג'ל חרוזי זכוכית (Glass Bead Gel) מכיל חרוזי זכוכית אמיתיים, ומעניק אפקט ייחודי הדומה להתעבות על זכוכית. האפקט נראה במיטבו בשכבות דקות על צבע בהיר, כך שהחרוזים מוארים.</p><p dir=\"rtl\"><strong>גודל:</strong> 8 oz (237 מ\"ל), צנצנת.</p>",
     "category": "צבעים לאמנות",
     "sub_cat": "מדיומים לציור",
@@ -76941,7 +76941,7 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Glass Bead Gel, 8oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.212Z",
-    "updatedAt": "2026-12-10T14:20:55.428Z",
+    "updatedAt": "2026-12-10T14:29:44.243Z",
     "noCoupon": false,
     "variantLabel": "",
     "variants": []
