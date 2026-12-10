@@ -77096,7 +77096,7 @@
   {
     "_id": "6b1930b6dd6998b42ac5dabd",
     "name": "משחת קראקל GOLDEN Crackle Paste 8 oz (237 מ\"ל)",
-    "price": 50,
+    "price": 75.9,
     "salePercentage": 0,
     "isAvailable": true,
     "isActive": false,
@@ -77109,7 +77109,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Crackle Paste, 8oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.213Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T14:22:01.359Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b7dd6998b42ac5dac4",
