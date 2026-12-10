@@ -75136,7 +75136,7 @@
   },
   {
     "_id": "6b1930b7dd6998b42ac5dac7",
-    "name": "משחת דוגמנות קשה GOLDEN Hard Molding Paste 16 oz (473 מ\"ל)",
+    "name": "משחת עיצוב קשה GOLDEN Hard Molding Paste 16 oz (473 מ\"ל)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -75150,11 +75150,14 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Hard Molding Paste, 16oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.214Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:23:35.020Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b7dd6998b42ac5dac8",
-    "name": "משחת דוגמנות קשה GOLDEN Hard Molding Paste 32 oz (946 מ\"ל)",
+    "name": "משחת עיצוב קשה GOLDEN Hard Molding Paste 32 oz (946 מ\"ל)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -75168,7 +75171,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Hard Molding Paste, 32oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.214Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:23:39.186Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5da7d",
@@ -75280,7 +75286,7 @@
   },
   {
     "_id": "6b1930b7dd6998b42ac5dac9",
-    "name": "משחת דוגמנות קשה GOLDEN Hard Molding Paste 128 oz (3.79 ליטר)",
+    "name": "משחת עיצוב קשה GOLDEN Hard Molding Paste 128 oz (3.79 ליטר)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -75294,7 +75300,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Hard Molding Paste, 128oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.214Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:23:31.235Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5da76",
@@ -75550,7 +75559,7 @@
   },
   {
     "_id": "6b1930b7dd6998b42ac5dac5",
-    "name": "משחת דוגמנות GOLDEN Molding Paste 128 oz (3.79 ליטר)",
+    "name": "משחת עיצוב GOLDEN Molding Paste 128 oz (3.79 ליטר)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -75564,7 +75573,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Molding Paste, 128oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.214Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:22:03.910Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5da6a",
@@ -75694,7 +75706,7 @@
   },
   {
     "_id": "6b1930b7dd6998b42ac5dacc",
-    "name": "משחת דוגמנות גסה GOLDEN Coarse Molding Paste 32 oz (946 מ\"ל)",
+    "name": "משחת עיצוב גסה GOLDEN Coarse Molding Paste 32 oz (946 מ\"ל)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -75708,11 +75720,14 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Coarse Molding Paste, 32oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.214Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:22:45.348Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b7dd6998b42ac5dace",
-    "name": "משחת דוגמנות קלה GOLDEN Light Molding Paste 8 oz (237 מ\"ל)",
+    "name": "משחת עיצוב קלה GOLDEN Light Molding Paste 8 oz (237 מ\"ל)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -75726,7 +75741,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Light Molding Paste, 8oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.214Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:23:27.016Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5da64",
@@ -75838,7 +75856,7 @@
   },
   {
     "_id": "6b1930b7dd6998b42ac5dac3",
-    "name": "משחת דוגמנות GOLDEN Molding Paste 16 oz (473 מ\"ל)",
+    "name": "משחת עיצוב GOLDEN Molding Paste 16 oz (473 מ\"ל)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -75852,11 +75870,14 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Molding Paste, 16oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.213Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:22:14.705Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b7dd6998b42ac5daca",
-    "name": "משחת דוגמנות גסה GOLDEN Coarse Molding Paste 8 oz (237 מ\"ל)",
+    "name": "משחת עיצוב גסה GOLDEN Coarse Molding Paste 8 oz (237 מ\"ל)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -75870,7 +75891,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Coarse Molding Paste, 8oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.214Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:22:50.547Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5da5e",
@@ -75928,7 +75952,7 @@
   },
   {
     "_id": "6b1930b7dd6998b42ac5dac6",
-    "name": "משחת דוגמנות קשה GOLDEN Hard Molding Paste 8 oz (237 מ\"ל)",
+    "name": "משחת עיצוב קשה GOLDEN Hard Molding Paste 8 oz (237 מ\"ל)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -75942,7 +75966,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Hard Molding Paste, 8oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.214Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:23:43.802Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5da6b",
@@ -75964,7 +75991,7 @@
   },
   {
     "_id": "6b1930b6dd6998b42ac5da96",
-    "name": "משחת דוגמנות כבדה במיוחד GOLDEN Extra Heavy Molding Paste 32 oz (946 מ\"ל)",
+    "name": "משחת עיצוב כבדה במיוחד GOLDEN Extra Heavy Molding Paste 32 oz (946 מ\"ל)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -75978,7 +76005,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Extra Heavy Molding Paste, 32oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.129Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:23:04.461Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5daa1",
@@ -76018,7 +76048,7 @@
   },
   {
     "_id": "6b1930b7dd6998b42ac5dac2",
-    "name": "משחת דוגמנות GOLDEN Molding Paste 8 oz (237 מ\"ל)",
+    "name": "משחת עיצוב GOLDEN Molding Paste 8 oz (237 מ\"ל)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -76032,11 +76062,14 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Molding Paste, 8oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.213Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:22:29.024Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b7dd6998b42ac5dacd",
-    "name": "משחת דוגמנות גסה GOLDEN Coarse Molding Paste 128 oz (3.79 ליטר)",
+    "name": "משחת עיצוב גסה GOLDEN Coarse Molding Paste 128 oz (3.79 ליטר)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -76050,7 +76083,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Coarse Molding Paste, 128oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.214Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:22:35.336Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5da6d",
@@ -76162,7 +76198,7 @@
   },
   {
     "_id": "6b1930b7dd6998b42ac5dacb",
-    "name": "משחת דוגמנות גסה GOLDEN Coarse Molding Paste 16 oz (473 מ\"ל)",
+    "name": "משחת עיצוב גסה GOLDEN Coarse Molding Paste 16 oz (473 מ\"ל)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -76176,7 +76212,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Coarse Molding Paste, 16oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.214Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:22:40.947Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5da5d",
@@ -76468,7 +76507,7 @@
   },
   {
     "_id": "6b1930b6dd6998b42ac5da94",
-    "name": "משחת דוגמנות כבדה במיוחד GOLDEN Extra Heavy Molding Paste 8 oz (237 מ\"ל)",
+    "name": "משחת עיצוב כבדה במיוחד GOLDEN Extra Heavy Molding Paste 8 oz (237 מ\"ל)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -76482,11 +76521,14 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Extra Heavy Molding Paste, 8oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.129Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:23:08.868Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5da97",
-    "name": "משחת דוגמנות כבדה במיוחד GOLDEN Extra Heavy Molding Paste 128 oz (3.79 ליטר)",
+    "name": "משחת עיצוב כבדה במיוחד GOLDEN Extra Heavy Molding Paste 128 oz (3.79 ליטר)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -76500,7 +76542,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Extra Heavy Molding Paste, 128oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.129Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:22:55.195Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5da99",
@@ -76540,7 +76585,7 @@
   },
   {
     "_id": "6b1930b7dd6998b42ac5dad0",
-    "name": "משחת דוגמנות קלה GOLDEN Light Molding Paste 32 oz (946 מ\"ל)",
+    "name": "משחת עיצוב קלה GOLDEN Light Molding Paste 32 oz (946 מ\"ל)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -76554,7 +76599,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Light Molding Paste, 32oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.214Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:23:22.306Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5da60",
@@ -76738,7 +76786,7 @@
   },
   {
     "_id": "6b1930b7dd6998b42ac5dad1",
-    "name": "משחת דוגמנות קלה GOLDEN Light Molding Paste 128 oz (3.79 ליטר)",
+    "name": "משחת עיצוב קלה GOLDEN Light Molding Paste 128 oz (3.79 ליטר)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -76752,7 +76800,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Light Molding Paste, 128oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.214Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:23:13.334Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5da5f",
@@ -76954,7 +77005,7 @@
   },
   {
     "_id": "6b1930b6dd6998b42ac5da95",
-    "name": "משחת דוגמנות כבדה במיוחד GOLDEN Extra Heavy Molding Paste 16 oz (473 מ\"ל)",
+    "name": "משחת עיצוב כבדה במיוחד GOLDEN Extra Heavy Molding Paste 16 oz (473 מ\"ל)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -76968,7 +77019,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Extra Heavy Molding Paste, 16oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.129Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:22:59.819Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5daa3",
@@ -77044,7 +77098,7 @@
   },
   {
     "_id": "6b1930b7dd6998b42ac5dac4",
-    "name": "משחת דוגמנות GOLDEN Molding Paste 32 oz (946 מ\"ל)",
+    "name": "משחת עיצוב GOLDEN Molding Paste 32 oz (946 מ\"ל)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -77058,7 +77112,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Molding Paste, 32oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.213Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:22:22.064Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5da69",
@@ -77152,7 +77209,7 @@
   },
   {
     "_id": "6b1930b7dd6998b42ac5dacf",
-    "name": "משחת דוגמנות קלה GOLDEN Light Molding Paste 16 oz (473 מ\"ל)",
+    "name": "משחת עיצוב קלה GOLDEN Light Molding Paste 16 oz (473 מ\"ל)",
     "price": 50,
     "salePercentage": 0,
     "isAvailable": true,
@@ -77166,7 +77223,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Light Molding Paste, 16oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.214Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T09:23:17.828Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1971c2a2537b3d806f4bea",
