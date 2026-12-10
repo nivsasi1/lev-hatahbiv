@@ -76904,7 +76904,7 @@
   {
     "_id": "6b1930b6dd6998b42ac5dab1",
     "name": "ג'ל חרוזי זכוכית GOLDEN Glass Bead Gel 8 oz (237 מ\"ל)",
-    "price": 50,
+    "price": 79.9,
     "salePercentage": 0,
     "isAvailable": true,
     "isActive": false,
@@ -76917,7 +76917,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Glass Bead Gel, 8oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.212Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T14:20:55.428Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5da66",
