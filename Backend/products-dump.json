@@ -76532,7 +76532,7 @@
   {
     "_id": "6b1930b6dd6998b42ac5da94",
     "name": "משחת עיצוב כבדה במיוחד GOLDEN Extra Heavy Molding Paste 8 oz (237 מ\"ל)",
-    "price": 50,
+    "price": 78.9,
     "salePercentage": 0,
     "isAvailable": true,
     "isActive": false,
@@ -76545,7 +76545,7 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Extra Heavy Molding Paste, 8oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.129Z",
-    "updatedAt": "2026-12-10T09:23:08.868Z",
+    "updatedAt": "2026-12-10T14:25:55.463Z",
     "noCoupon": false,
     "variantLabel": "",
     "variants": []
@@ -76721,7 +76721,7 @@
   {
     "_id": "6b1930b6dd6998b42ac5da8c",
     "name": "ג'ל כבד במיוחד GOLDEN Extra Heavy Gel Semi-Gloss 8 oz (237 מ\"ל)",
-    "price": 50,
+    "price": 78.9,
     "salePercentage": 0,
     "isAvailable": true,
     "isActive": false,
@@ -76734,7 +76734,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Extra Heavy Gel, 8oz, Semi-Gloss",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.128Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T14:25:40.866Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5daa4",
