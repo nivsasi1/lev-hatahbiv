@@ -76229,7 +76229,7 @@
   {
     "_id": "6b1930b6dd6998b42ac5da5d",
     "name": "ג'ל מפלס שקוף GOLDEN Clear Leveling Gel 8 oz (237 מ\"ל)",
-    "price": 50,
+    "price": 78.9,
     "salePercentage": 0,
     "isAvailable": true,
     "isActive": false,
@@ -76242,7 +76242,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Clear Leveling Gel, 8oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.124Z",
-    "updatedAt": "2026-12-09T10:55:32.515Z"
+    "updatedAt": "2026-12-10T14:23:03.910Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5da7b",
