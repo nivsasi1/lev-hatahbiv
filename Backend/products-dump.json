@@ -76037,7 +76037,7 @@
   {
     "_id": "6b1930b6dd6998b42ac5dab9",
     "name": "ג'ל קלאר טאר (Clear Tar) GOLDEN Clear Tar Gel 8 oz (237 מ\"ל)",
-    "price": 50,
+    "price": 79.9,
     "salePercentage": 0,
     "isAvailable": true,
     "isActive": false,
@@ -76050,7 +76050,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Clear Tar Gel, 8oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.213Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T14:21:38.936Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b7dd6998b42ac5dac2",
@@ -76406,7 +76409,7 @@
   {
     "_id": "6b1930b6dd6998b42ac5dab5",
     "name": "משחת סיבים GOLDEN Fiber Paste 8 oz (237 מ\"ל)",
-    "price": 50,
+    "price": 79.9,
     "salePercentage": 0,
     "isAvailable": true,
     "isActive": false,
@@ -76419,7 +76422,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Fiber Paste, 8oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.212Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T14:21:24.562Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5dab7",
