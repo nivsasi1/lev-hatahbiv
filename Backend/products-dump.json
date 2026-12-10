@@ -76106,7 +76106,7 @@
   {
     "_id": "6b1930b6dd6998b42ac5da6d",
     "name": "ג'ל רגיל GOLDEN Regular Gel Gloss 8 oz (237 מ\"ל)",
-    "price": 50,
+    "price": 78.9,
     "salePercentage": 0,
     "isAvailable": true,
     "isActive": false,
@@ -76119,7 +76119,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Regular Gel, 8oz, Gloss",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.127Z",
-    "updatedAt": "2026-12-09T10:55:32.515Z"
+    "updatedAt": "2026-12-10T14:24:36.067Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5da73",
