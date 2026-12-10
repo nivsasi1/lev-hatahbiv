@@ -76424,7 +76424,7 @@
     "price": 79.9,
     "salePercentage": 0,
     "isAvailable": true,
-    "isActive": false,
+    "isActive": true,
     "description": "<p dir=\"rtl\">משחת סיבים (Fiber Paste) נראית כשהיא יבשה כמו נייר עשוי ידיים. אפשר להחליק אותה בסכין פלטה רטובה לקבלת משטח חלק יותר. הצבע היבש, לבן שבור, סופג, ולכן הוא מתאים במיוחד לשטיפות אקריליק.</p><p dir=\"rtl\"><strong>גודל:</strong> 8 oz (237 מ\"ל), צנצנת.</p>",
     "category": "צבעים לאמנות",
     "sub_cat": "מדיומים לציור",
@@ -76434,7 +76434,7 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Fiber Paste, 8oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.212Z",
-    "updatedAt": "2026-12-10T14:21:24.562Z",
+    "updatedAt": "2026-12-10T14:28:55.330Z",
     "noCoupon": false,
     "variantLabel": "",
     "variants": []
