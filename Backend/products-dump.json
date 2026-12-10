@@ -77268,27 +77268,6 @@
     "variants": []
   },
   {
-    "_id": "6b1971c2a2537b3d806f4bea",
-    "name": "דבק לחימר פולימרי",
-    "price": 32.2,
-    "salePercentage": 0,
-    "isAvailable": true,
-    "noCoupon": false,
-    "isActive": true,
-    "description": "דבק המיועד לאפייה בתנור ויוצר חיבור חזק במיוחד בין חלקי חימר פולימרי בלי לעוות את הצורה או הפרטים העדינים שלהם.",
-    "category": "חומרי יצירה",
-    "sub_cat": "דבקים",
-    "third_level": "כללי",
-    "img": "1796829393947-66fc9a02.jpg",
-    "variantLabel": "",
-    "variants": [],
-    "sku": "",
-    "searchKeywords": "",
-    "createdAt": "2026-12-09T15:20:34.585Z",
-    "updatedAt": "2026-12-09T15:22:31.468Z",
-    "__v": 0
-  },
-  {
     "_id": "6b1b1b3e191bf6345382cd2e",
     "name": "דבק לחימר פולימרי Sculpey Oven-Bake Clay Adhesive 2 oz (59 מ\"ל)",
     "price": 32.2,
