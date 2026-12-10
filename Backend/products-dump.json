@@ -77147,7 +77147,7 @@
   {
     "_id": "6b1930b6dd6998b42ac5da69",
     "name": "ג'ל רך GOLDEN Soft Gel Semi-Gloss 8 oz (237 מ\"ל)",
-    "price": 50,
+    "price": 78.9,
     "salePercentage": 0,
     "isAvailable": true,
     "isActive": false,
@@ -77160,7 +77160,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Soft Gel, 8oz, Semi-Gloss",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.127Z",
-    "updatedAt": "2026-12-09T10:55:32.515Z"
+    "updatedAt": "2026-12-10T14:24:08.191Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5da98",
