@@ -75767,10 +75767,10 @@
   {
     "_id": "6b1930b6dd6998b42ac5daa9",
     "name": "ג'ל פומיס GOLDEN Pumice Gel 8 oz (237 מ\"ל)",
-    "price": 50,
+    "price": 79.9,
     "salePercentage": 0,
     "isAvailable": true,
-    "isActive": false,
+    "isActive": true,
     "description": "<p dir=\"rtl\">מרקמי ג'ל הפומיס (עדין, גס וגס במיוחד) מתייבשים לשכבות קשות ומתערבבים היטב עם צבעי GOLDEN Acrylic. ג'ל פומיס עדין משמש גם כבסיס לרישום. ג'ל פומיס גס וגס במיוחד יוצרים מרקמים גסים יותר, עם גרגירי פומיס דמויי חול, לגימור דמוי בטון.</p><p dir=\"rtl\"><strong>גודל:</strong> 8 oz (237 מ\"ל), צנצנת.</p>",
     "category": "צבעים לאמנות",
     "sub_cat": "מדיומים לציור",
@@ -75780,7 +75780,10 @@
     "searchKeywords": "גולדן, GOLDEN, גל אקרילי, מדיום אקרילי, Pumice Gel, 8oz",
     "__v": 0,
     "createdAt": "2026-12-09T10:43:03.212Z",
-    "updatedAt": "2026-12-09T10:52:24.215Z"
+    "updatedAt": "2026-12-10T14:10:50.146Z",
+    "noCoupon": false,
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "6b1930b6dd6998b42ac5daad",
