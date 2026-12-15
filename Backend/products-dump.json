@@ -23286,24 +23286,6 @@
     "updatedAt": "2026-09-16T14:19:51.899Z"
   },
   {
-    "_id": "66844bfdf2e4e8f572770974",
-    "id": "product_f2ec3afa-d7b5-8bc4-2a0e-d0faeececab7",
-    "name": "בלוק נייר מיקס מדיה מנגה A5",
-    "description": "<p dir=\"rtl\">בלוק נייר ספירלה A5 המתאים לטכניקה המיקס מדיה.</p> \n<p dir=\"rtl\">30 דף</p> \n<p dir=\"rtl\">250 גרם ללא חומצה</p> \n<p dir=\"rtl\">יצרן: פאבר קסטל</p>",
-    "img": "733145_82614601b16448f8b719091be0f1b9c5~mv2.jpg",
-    "sku": "5022510835113",
-    "price": 30.9,
-    "visible": true,
-    "discountMode": "AMOUNT",
-    "discountValue": 11,
-    "isAvailable": false,
-    "category": "נייר לאמנות",
-    "sub_cat": "בלוקי נייר",
-    "third_level": "בלוקי נייר לטושים ומרקרים",
-    "updatedAt": "2026-09-16T14:19:52.543Z",
-    "noCoupon": true
-  },
-  {
     "_id": "66844bfdf2e4e8f572770978",
     "id": "product_14d7d8c7-8f9d-df3e-9cc4-1717ef0156e3",
     "name": "בלוק לרישום163 גרם סטרטמור",
