@@ -105,7 +105,7 @@ const lines = [
       const [cat, sub, third] = k.split("|");
       return url(`/category/${cat}/${slugify(sub)}?third=${slugify(third)}`, { lastmod: lm || latest, priority: "0.6", changefreq: "weekly" });
     }),
-  ...["/workshops", "/contact", "/returns", "/terms", "/privacy", "/accessibility"].map((p) =>
+  ...["/workshops", "/contact", "/shipping", "/returns", "/terms", "/privacy", "/accessibility"].map((p) =>
     url(p, { priority: "0.4", changefreq: "yearly" })
   ),
   ...products.map((p) => url(`/product/${p.id}`, { lastmod: p.updated, priority: "0.6", changefreq: "monthly" })),

@@ -431,7 +431,9 @@ export const ProductPhone = ({
                   <bdi dir="ltr">{shekel(REDUCED_SHIPPING_PRICE)}</bdi> מעל{" "}
                   <bdi dir="ltr">{shekel(REDUCED_SHIPPING_FROM)}</bdi> · חינם מעל{" "}
                   <bdi dir="ltr">{shekel(FREE_SHIPPING_FROM)}</bdi>
-                  <small>עד הבית {store.courierEta}</small>
+                  <small>
+                    עד הבית {store.courierEta} · <Link to="/shipping">פרטים</Link>
+                  </small>
                 </span>
               </li>
               <li>

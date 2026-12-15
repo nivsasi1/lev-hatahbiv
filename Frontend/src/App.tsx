@@ -22,6 +22,7 @@ import { AdminPage } from "./pages/adminpage";
 import { AccessibilityPage } from "./pages/AccessibilityPage";
 import { TermsPage } from "./pages/TermsPage";
 import { ReturnsPage } from "./pages/ReturnsPage";
+import { ShippingPage } from "./pages/ShippingPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
 import { ContactPage } from "./pages/ContactPage";
 import { ThankYouPage } from "./pages/ThankYouPage";
@@ -107,6 +108,7 @@ const router = createBrowserRouter(
         { path: "/accessibility", element: <AccessibilityPage /> },
         { path: "/terms", element: <TermsPage /> },
         { path: "/returns", element: <ReturnsPage /> },
+        { path: "/shipping", element: <ShippingPage /> },
         { path: "/privacy", element: <PrivacyPage /> },
         { path: "/contact", element: <ContactPage /> },
         { path: "/thank-you", element: <ThankYouPage /> },

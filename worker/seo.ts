@@ -82,7 +82,7 @@ const SPA_ROUTES: RegExp[] = [
   /^\/$/,
   /^\/category\/[^/]+(\/[^/]+)?\/?$/,
   /^\/product\/[^/]+\/?$/,
-  /^\/(cart|sale|manage|accessibility|terms|returns|privacy|contact|thank-you|search|workshops)\/?$/,
+  /^\/(cart|sale|manage|accessibility|terms|returns|shipping|privacy|contact|thank-you|search|workshops)\/?$/,
   /^\/designs(\/[a-z])?\/?$/,
 ];
 export const isSpaRoute = (pathname: string): boolean => SPA_ROUTES.some((r) => r.test(pathname));

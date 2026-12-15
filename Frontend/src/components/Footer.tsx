@@ -54,6 +54,7 @@ export const Footer = () => (
 
       <nav className="footer-legal" aria-label="מידע ומדיניות">
         <Link to="/terms">תקנון</Link>
+        <Link to="/shipping">משלוחים</Link>
         <Link to="/returns">ביטולים והחזרות</Link>
         <Link to="/privacy">מדיניות פרטיות</Link>
         <Link to="/contact">צור קשר</Link>

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { store } from "../data/catalog";
 import { usePageMeta, titleFor, localBusinessLd } from "../lib/seo";
 
@@ -51,6 +52,12 @@ export const ContactPage = () => {
         </li>
       ))}
     </ul>
+
+    <h2 className="display">משלוחים ואיסוף</h2>
+    <p>
+      מחירי המשלוח, זמני ההגעה ומתי ייתכנו עיכובים מפורטים בעמוד{" "}
+      <Link to="/shipping">משלוחים ואיסוף עצמי</Link>.
+    </p>
 
     <h2 className="display">עקבו אחרינו</h2>
     <p>
