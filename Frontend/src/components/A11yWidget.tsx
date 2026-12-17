@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { PHONE, useMediaQuery } from "../lib/useMediaQuery";
 
 // Floating accessibility controls: font size, contrast, motion, link
 // underlines. Choices persist in localStorage and apply as classes on <html>.
@@ -42,8 +43,36 @@ export const A11yWidget = () => {
 
   const set = (patch: Partial<Prefs>) => setPrefs((p) => ({ ...p, ...patch }));
 
+  // On a phone the button would sit on top of card buttons and footer links
+  // while the page scrolls under it, so it tucks away while scrolling down and
+  // comes back on any scroll up, near the top, or while it holds focus.
+  const phone = useMediaQuery(PHONE);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [tucked, setTucked] = useState(false);
+  useEffect(() => {
+    if (!phone) {
+      setTucked(false);
+      return;
+    }
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const dy = y - lastY;
+      if (Math.abs(dy) < 8) return;
+      lastY = y;
+      const focused = rootRef.current?.contains(document.activeElement);
+      setTucked(dy > 0 && y > 120 && !focused);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [phone]);
+
   return (
-    <div className="a11y-root">
+    <div
+      ref={rootRef}
+      className={`a11y-root${tucked && !open ? " is-tucked" : ""}`}
+      onFocusCapture={() => setTucked(false)}
+    >
       <button
         className="a11y-btn"
         onClick={() => setOpen((v) => !v)}

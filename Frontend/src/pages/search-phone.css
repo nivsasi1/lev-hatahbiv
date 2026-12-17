@@ -1,0 +1,29 @@
+/* phone-only tools on /search: one scrolling row of shelf chips + a price sort.
+   The markup only renders on a phone; the media query keeps it honest. */
+@media (max-width: 760px) {
+  .srch-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin: 0 0 1.3rem;
+  }
+
+  .srch-tools .sub-chips {
+    margin: 0;
+  }
+
+  .srch-tools .sort-select {
+    align-self: flex-start;
+  }
+
+  .srch-tools .sub-chip {
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ink);
+  }
+
+  .srch-tools .sub-chip.active {
+    color: #fff;
+    background: var(--purple);
+  }
+}

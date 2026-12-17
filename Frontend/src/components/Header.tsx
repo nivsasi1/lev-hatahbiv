@@ -389,7 +389,8 @@ export const Header = () => {
   // tidy timers on unmount
   useEffect(() => () => clearCloseTimer(), []);
 
-  const results = query.trim() ? searchProducts(query).slice(0, 6) : [];
+  const allResults = query.trim() ? searchProducts(query) : [];
+  const results = allResults.slice(0, 6);
   const showPop = focused && query.trim().length > 0;
 
   return (
@@ -464,6 +465,15 @@ export const Header = () => {
                     <span className="price">{shekel(finalPrice(p))}</span>
                   </Link>
                 ))}
+                {phone && allResults.length > results.length && (
+                  <Link
+                    className="search-all"
+                    to={`/search?q=${encodeURIComponent(query.trim())}`}
+                    onClick={() => setQuery("")}
+                  >
+                    לכל {allResults.length} התוצאות ←
+                  </Link>
+                )}
               </div>
             )}
           </div>

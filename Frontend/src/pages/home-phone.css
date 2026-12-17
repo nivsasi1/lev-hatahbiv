@@ -120,6 +120,46 @@
   background: var(--paper-deep);
 }
 
+/* address + today's hours under the buttons */
+.hm-today {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.05rem 0.7rem;
+  max-width: 100%;
+  padding: 0.25rem 0.8rem;
+  border-radius: 1rem;
+  /* a wash of paper so the line reads over the brushes at the hero's edges */
+  background: rgba(255, 253, 247, 0.82);
+  font-size: 0.8667rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #3f3856;
+  text-decoration: none;
+}
+/* each piece stays whole; a narrow screen breaks between them */
+.hm-today-addr,
+.hm-today-state,
+.hm-today-hours {
+  white-space: nowrap;
+}
+.hm-today-when {
+  text-align: center;
+}
+.hm-today-state i {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-inline-end: 0.35rem;
+  border-radius: 50%;
+  background: #b9b2a3;
+  vertical-align: 0.08em;
+}
+.hm-today.is-open .hm-today-state i {
+  background: #2f9e5b;
+}
+
 /* ---------- delivery strip ---------- */
 .hm-strip {
   list-style: none;

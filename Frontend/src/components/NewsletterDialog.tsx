@@ -3,8 +3,10 @@ import { LAST_ADD_KEY } from "../context/cart-context";
 import { useLocation } from "react-router-dom";
 import { WORKER_API } from "../data/api";
 import { store } from "../data/catalog";
+import { PHONE } from "../lib/useMediaQuery";
 
-// Shows once per visitor (15s after first arriving), or whenever something
+// Shows once per visitor (15s after first arriving; on a phone, only once they
+// open a second page or stay a minute and a half), or whenever something
 // dispatches the "lh-open-news" event (e.g. the footer button).
 const SEEN_KEY = "lh-news-v1";
 
@@ -16,6 +18,11 @@ export const NewsletterDialog = () => {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const { pathname } = useLocation();
+  // pages seen this visit — a phone waits for the second one before inviting
+  const pagesSeen = useRef(0);
+  useEffect(() => {
+    pagesSeen.current += 1;
+  }, [pathname]);
   // the live welcome offer (percent) from the Worker, and the personal
   // single-use code minted for this subscriber once they sign up.
   const [welcome, setWelcome] = useState<{ percent: number } | null>(null);
@@ -58,12 +65,18 @@ export const NewsletterDialog = () => {
           return false;
         }
       };
+      // a phone visitor gets the page to themselves first: the invitation waits
+      // for a second page (and at least half a minute), or 90s on a single page
+      const phone = window.matchMedia(PHONE).matches;
+      const arrived = Date.now();
+      const ready = () => !phone || pagesSeen.current >= 2 || Date.now() - arrived >= 90_000;
       const tryOpen = () => {
         if (localStorage.getItem(SEEN_KEY)) return;
         if (busyShopping()) timer = setTimeout(tryOpen, 15000);
+        else if (!ready()) timer = setTimeout(tryOpen, 5000);
         else openNow();
       };
-      timer = setTimeout(tryOpen, 15000);
+      timer = setTimeout(tryOpen, phone ? 30000 : 15000);
     }
     return () => {
       window.removeEventListener("lh-open-news", openNow);

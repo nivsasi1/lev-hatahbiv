@@ -282,6 +282,21 @@ button {
   color: var(--purple);
 }
 
+/* phone: the suggestions end with a way into the full results page — pinned
+   to the bottom of the list so it shows without scrolling the suggestions */
+.search-pop a.search-all {
+  position: sticky;
+  bottom: -0.5rem;
+  justify-content: center;
+  margin: 0.3rem -0.5rem -0.5rem;
+  padding: 0.7rem 0.6rem;
+  border-top: 2px solid var(--paper-deep);
+  border-radius: 0 0 0.85rem 0.85rem;
+  background: var(--card);
+  color: var(--purple);
+  font-weight: 800;
+}
+
 .search-empty {
   padding: 0.8rem;
   text-align: center;
@@ -901,6 +916,10 @@ button {
   .add-btn {
     font-size: 0.72rem;
   }
+  /* both title lines in full (line-height 1.25 × 2) */
+  .p-card .name {
+    min-height: 2.5em;
+  }
   /* sale shelf is 2-up on phones — drop a lonely orphan so the grid stays
      even (aesthetics). Only the sale grid: category pages must show every
      product. :not(:first-child) keeps a sole sale item from vanishing. */
@@ -1492,6 +1511,62 @@ button {
   margin-inline-end: 0.15em;
 }
 
+/* brand / series line on product cards — phones only */
+.p-card .p-series {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .p-card .p-series {
+    display: block;
+    margin-top: -0.15rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* with a series line the name needn't reserve its second line: the series
+     sits right under it and the price still lines up at the card's foot */
+  .p-card .body.has-series .name {
+    min-height: 0;
+  }
+
+  /* "מ־" reads as part of the price, not a faint smudge before it */
+  .price-tag .from {
+    font-size: 0.8em;
+    font-weight: 800;
+    opacity: 1;
+  }
+
+  /* bigger product photos: a squarer frame and a thinner white margin
+     (object-fit: contain, so nothing is ever cropped) */
+  .p-card .frame {
+    aspect-ratio: 1 / 0.95;
+  }
+
+  .p-card .frame img,
+  .p-card .frame svg {
+    inset: 0.3rem;
+    width: calc(100% - 0.6rem);
+    height: calc(100% - 0.6rem);
+  }
+
+  /* smaller, lower gallery dots so they don't sit on the product */
+  .gallery-dots {
+    bottom: 0.25rem;
+    gap: 0.25em;
+  }
+
+  .gallery-dots i {
+    width: 0.32em;
+    height: 0.32em;
+  }
+}
+
 /* ---------- ribbon banner ---------- */
 .ribbon {
   margin: 4rem 0;
@@ -2064,6 +2139,33 @@ a.sub-chip {
   }
 }
 
+/* phone: shelf / series chips sit in one sideways-scrolling row instead of
+   stacking into a wall of pills above the products */
+@media (max-width: 760px) {
+  .sub-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    margin-inline: -1.25rem;
+    padding: 0.35rem 1.25rem;
+    scroll-padding-inline: 1.25rem;
+  }
+
+  .sub-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sub-chip {
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .filter-bar .sub-chips {
+    width: calc(100% + 2.5rem);
+  }
+}
+
 .empty-note {
   text-align: center;
   font-weight: 600;
@@ -2552,6 +2654,17 @@ a.sub-chip {
   position: absolute;
   top: 0.8rem;
   inset-inline-end: 0.8rem;
+}
+
+/* phone: a bigger, easier close target (44px) */
+@media (max-width: 760px) {
+  .news-dialog .x-btn {
+    width: 2.95rem;
+    height: 2.95rem;
+    font-size: 1.1rem;
+    top: 0.6rem;
+    inset-inline-end: 0.6rem;
+  }
 }
 
 .news-body {
@@ -4044,6 +4157,39 @@ a.sub-chip {
 
 .a11y-btn:hover {
   transform: scale(1.08);
+}
+
+/* phone: a smaller button that tucks away while the page scrolls down, and
+   room under the footer so its last line is never behind it */
+@media (max-width: 760px) {
+  .a11y-root {
+    bottom: 0.85rem;
+    left: 0.75rem;
+    transition: transform 0.25s ease;
+  }
+  .a11y-root.is-tucked {
+    transform: translateX(calc(-100% - 1rem));
+  }
+  .a11y-btn {
+    width: 2.55rem;
+    height: 2.55rem;
+    border-width: 2px;
+  }
+  .a11y-btn svg {
+    width: 19px;
+    height: 19px;
+  }
+  .footer-bottom {
+    padding-bottom: 3.4rem;
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .a11y-root {
+    transition: none;
+  }
+}
+html.a11y-no-motion .a11y-root {
+  transition: none;
 }
 
 .a11y-panel {

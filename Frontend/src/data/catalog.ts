@@ -422,17 +422,52 @@ export const subsOfCategory = (slug: string): SubSummary[] => {
 };
 
 // case-insensitive AND over words, matching name / sub / third / category name,
-// plus the barcode and the manager's hidden keywords (neither is displayed)
+// plus the barcode and the manager's hidden keywords (neither is displayed).
+// Results are ranked, not left in catalogue order: a word that stands on its own
+// in the product's shelf or name ("צבע אקריליק") counts far more than the same
+// word behind a Hebrew prefix ("מכחול לאקריליק" is a brush for acrylic, not
+// acrylic paint); sold-out products go to the end.
+const HEB_PREFIX = /^[להבומשכ]{1,2}/;
+const tokensOf = (s: string) => s.toLowerCase().split(/[\s,.()/\-–"״׳']+/).filter(Boolean);
+// 3 = the word itself or the start of a word, 1 = only behind a prefix, 0 = absent
+const hitIn = (tokens: string[], w: string) => {
+  let best = 0;
+  for (const t of tokens) {
+    if (t.startsWith(w)) return 3;
+    if (best < 1 && t.replace(HEB_PREFIX, "").startsWith(w)) best = 1;
+  }
+  return best;
+};
+
 export const searchProducts = (query: string) => {
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (words.length === 0) return [];
-  return products.filter((p) => {
-    const hay = [p.name, p.sub, p.third, categoryBySlug.get(p.category)?.name, p.sku, ...(p.variants ?? []).map((v) => v.sku), p.keywords]
+  const scored: { p: Product; score: number; i: number }[] = [];
+  products.forEach((p, i) => {
+    const catName = categoryBySlug.get(p.category)?.name;
+    const hay = [p.name, p.sub, p.third, catName, p.sku, ...(p.variants ?? []).map((v) => v.sku), p.keywords]
       .filter(Boolean)
       .join(" ")
       .toLowerCase();
-    return words.every((w) => hay.includes(w));
+    if (!words.every((w) => hay.includes(w))) return;
+    const name = tokensOf(p.name);
+    const sub = tokensOf(p.sub || "");
+    const third = tokensOf(p.third || "");
+    const cat = tokensOf(catName || "");
+    let score = 0;
+    for (const w of words) {
+      const inSub = hitIn(sub, w);
+      const inName = hitIn(name, w);
+      score += inSub === 3 ? 50 : inSub ? 8 : 0;
+      score += inName === 3 ? 40 : inName ? 10 : p.name.toLowerCase().includes(w) ? 12 : 0;
+      score += hitIn(third, w) === 3 ? 25 : 0;
+      score += hitIn(cat, w) === 3 ? 10 : 0;
+    }
+    if (p.img) score += 3;
+    if (p.soldOut) score -= 60;
+    scored.push({ p, score, i });
   });
+  return scored.sort((a, b) => b.score - a.score || a.i - b.i).map((x) => x.p);
 };
 
 export const finalPrice = (p: Product) => p.salePrice ?? p.price;

@@ -75,6 +75,13 @@ export const ProductCard = ({ product }: { product: Product }) => {
   // the options differ in price
   const needsChoice = !!product.variants?.length;
   const fromPrice = variantPricesVary(product);
+  // the brand / series under the name ("דניאל סמית שפופרת" under "Viridian -
+  // Series 2"). Shown on phones only (CSS); skipped when it's the catch-all
+  // "כללי" or the name already says it.
+  const series =
+    product.third && product.third !== "כללי" && !product.name.toLowerCase().includes(product.third.toLowerCase())
+      ? product.third
+      : "";
 
   const onAdd = (e: any) => {
     if (product.soldOut) {
@@ -111,8 +118,9 @@ export const ProductCard = ({ product }: { product: Product }) => {
         )}
         {product.soldOut && <div className="oos-strip">אזל מהמלאי</div>}
       </div>
-      <div className="body">
+      <div className={`body${series ? " has-series" : ""}`}>
         <span className="name">{product.name}</span>
+        {series && <span className="p-series">{series}</span>}
         <div className="foot">
           <span className={`price-tag ${product.salePrice ? "on-sale" : ""}`}>
             {product.salePrice && (

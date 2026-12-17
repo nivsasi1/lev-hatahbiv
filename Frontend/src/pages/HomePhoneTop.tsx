@@ -10,6 +10,7 @@ import {
   FREE_SHIPPING_FROM,
   Category,
 } from "../data/catalog";
+import { useTodayHours } from "../lib/openHours";
 import "./home-phone.css";
 
 /* ---------------------------------------------------------------------------
@@ -72,6 +73,7 @@ const Chevron = () => (
 
 export const HomePhoneTop = () => {
   const [first, ...rest] = categories;
+  const today = useTodayHours();
 
   const toShelves = (e: MouseEvent) => {
     const el = document.getElementById("shelves");
@@ -139,6 +141,25 @@ export const HomePhoneTop = () => {
               איך מגיעים
             </a>
           </div>
+          {/* where and when, before anyone has to scroll: tapping it brings up the
+              visit card with the whole week's hours, Waze and Google Maps */}
+          <a
+            href={store.waze}
+            target="_blank"
+            rel="noreferrer"
+            className={`hm-today${today.open ? " is-open" : ""}`}
+            onClick={toVisit as any}
+          >
+            <span className="hm-today-addr">{store.address}</span>
+            <span className="hm-today-when">
+              <span className="hm-today-state">
+                <i aria-hidden="true" />
+                {today.state}
+                {today.hours && " ·"}
+              </span>{" "}
+              {today.hours && <span className="hm-today-hours">{today.hours}</span>}
+            </span>
+          </a>
         </div>
       </section>
 

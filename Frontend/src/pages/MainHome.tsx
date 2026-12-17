@@ -319,7 +319,7 @@ export default ({ cursorFx }: { cursorFx?: any }) => {
         <section className="ph-sec" style={{ paddingTop: 0 }}>
           <div className="ph-shell">
             <div className="ph-sec-head">
-              <span className="ph-eyebrow">Curated</span>
+              <span className="ph-eyebrow">{phone ? "המלצות החנות" : "Curated"}</span>
               <h2>נבחרים מהמדפים</h2>
             </div>
             <FeaturedRail items={featured} />
@@ -345,7 +345,7 @@ export default ({ cursorFx }: { cursorFx?: any }) => {
         <section className="ph-sec">
           <div className="ph-shell">
             <div className="ph-sec-head">
-              <span className="ph-eyebrow">On sale</span>
+              <span className="ph-eyebrow">{phone ? "מחירים מיוחדים" : "On sale"}</span>
               <h2>במבצע עכשיו</h2>
             </div>
             <div className="ph-grid ph-sale-grid">
