@@ -68,6 +68,9 @@ export type Category = {
   color: string;
   soft: string; // washed-out version of the color, for backgrounds
   blurb: string;
+  // a short paragraph for the top of the category page (phone): what's on the
+  // shelf, who it's for, the leading brands — written from what the shop stocks
+  intro?: string;
   art: ArtKind; // fallback illustration for products without a photo
 };
 
@@ -78,6 +81,8 @@ export const categories: Category[] = [
     color: "#e2574c",
     soft: "#fbe9e7",
     blurb: "אקריליק, שמן, אקוורל וגואש — כל הקשת על מדף אחד",
+    intro:
+      "צבעי אקריליק, שמן, אקוורל, גואש ופסטל לציירים בתחילת הדרך ולאמנים מקצועיים, לצד דיו ומדיומים לציור. על המדף סדרות כמו Old Holland, Williamsburg, Golden, Van Gogh, Rembrandt ו־Amsterdam, צבעי אקוורל של Daniel Smith ו״חלומות לבנים״, ופסטל PanPastel. בחנות ברחובות אפשר לראות את הגוונים מקרוב ולהתייעץ לפני שבוחרים.",
     art: "tube",
   },
   {
@@ -86,6 +91,8 @@ export const categories: Category[] = [
     color: "#4f9dd0",
     soft: "#e7f1f9",
     blurb: "ספריי, דיו אלכוהולי, פיגמנטים וצבעי בד לכל פרויקט",
+    intro:
+      "צבעים לפרויקטים בבית ומחוצה לו: ספריי MTN 94 ו־MTN על בסיס מים, צבעי טקסטיל ומשי של Jacquard ו־Javana, צבעי DecoArt Americana לעץ ולקישוט, צבעי RIT לצביעת בדים, אבקות פיגמנטים, חומרי מיקס מדיה וערכות צביעה לפי מספרים. מתאים לחידוש רהיטים, לעיצוב בגדים ולעבודות יצירה.",
     art: "spray",
   },
   {
@@ -94,6 +101,8 @@ export const categories: Category[] = [
     color: "#3f5fbf",
     soft: "#e8edfb",
     blurb: "עפרונות, פחם וטושים לכל יד שמשרבטת",
+    intro:
+      "עפרונות גרפיט ופחם, עפרונות אקוורל, פסטל ושעווה, טושים לציור ולאיור, רפידוגרפים וחומרי עזר לשרטוט — מהסקיצה הראשונה ועד עבודה מקצועית. בין המותגים: Koh-I-Noor, Faber-Castell, Caran d'Ache, Derwent ו־Lyra, טושי Pigma Micron, POSCA ו־Promarker.",
     art: "pencil",
   },
   {
@@ -102,6 +111,8 @@ export const categories: Category[] = [
     color: "#2a9d8f",
     soft: "#e3f4f1",
     blurb: "שיער טבעי, סינתטי וסכיני ציור לכל טכניקה",
+    intro:
+      "מכחולים לכל טכניקה — סינתטיים ושיער טבעי, לאקריליק, לשמן ולאקוורל — של Princeton (כולל Aqua Elite ו־Neptune), da Vinci, Rosa ו־Panart, ומכחולי קולינסקי לאקוורל. לצדם סכיני ציור של Maimeri, פלטות, מתקנים לסידור מכחולים וסינרים. בחנות אפשר למשש את השיער ולבחור את הגודל המתאים.",
     art: "brush",
   },
   {
@@ -110,6 +121,8 @@ export const categories: Category[] = [
     color: "#e09f3e",
     soft: "#faf0dd",
     blurb: "בלוקים, גליונות ומחברות סקיצה לכל רעיון",
+    intro:
+      "בלוקים וגליונות לכל חומר: נייר אקוורל, נייר רישום, נייר לפסטל ולמרקרים, מיקס מדיה, בלוקי קנבס וספרי סקיצות בכריכה קשה, וגם קנבס, פשתן וקאפות. מותגים כמו Canson, Strathmore, Arches ו־Talens Art Creation, בעובי הנייר שמתאים לעבודה שלכם.",
     art: "paper",
   },
   {
@@ -118,6 +131,8 @@ export const categories: Category[] = [
     color: "#8d5a3b",
     soft: "#f3e9e1",
     blurb: "כן סטודיו, כן שולחני וכנים ניידים בכל גודל",
+    intro:
+      "כני סטודיו לעבודה על בדים גדולים, כני שולחן למקום קטן, וכנים ניידים ומזוודות ציור ליציאה לשטח. חלק מהכנים מתכווננים ומתקפלים לאחסון. אפשר לראות אותם בחנות ברחובות לפני שבוחרים.",
     art: "easel",
   },
   {
@@ -126,6 +141,8 @@ export const categories: Category[] = [
     color: "#d94f70",
     soft: "#fbe7ec",
     blurb: "פיסול, דבקים ולבד — לידיים שלא נחות",
+    intro:
+      "חימר פולימרי של Sculpey, FIMO ו־Cernit לתכשיטים ולמיניאטורות, חימר שמתייבש באוויר וחימר לאובניים, כלי פיסול, דבקים, לבד, פרוסות טריקו, נייר אוריגמי ונייר ליצירה — לחוגים, לגנים ולפרויקטים בבית.",
     art: "clay",
   },
   {
@@ -142,6 +159,8 @@ export const categories: Category[] = [
     color: "#7b3fbf",
     soft: "#f0e7fa",
     blurb: "חרוזים, תליונים ושרשראות בעבודת יד",
+    intro:
+      "חרוזים מאבן טבעית, קריסטל, פנינה, עץ וסיליקון, תליונים, שרשראות ואביזרים להכנת תכשיטים בעבודת יד. בחנות מתקיימים גם חוגי תכשיטנות — הפרטים בעמוד החוגים.",
     art: "beads",
   },
 ];

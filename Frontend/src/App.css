@@ -1555,6 +1555,16 @@ button {
     height: calc(100% - 0.6rem);
   }
 
+  /* photos with a wide white margin zoom in on the product (the box comes
+     from lib/imageZoom; only margin is cut, never the product) */
+  .p-card .frame img.zoom {
+    transform: translate(var(--zx), var(--zy)) scale(var(--zs));
+  }
+  /* the homepage's gentle hover zoom builds on it rather than replacing it */
+  .main-home .p-card:hover .frame img.zoom {
+    transform: translate(var(--zx), var(--zy)) scale(calc(var(--zs) * 1.06));
+  }
+
   /* smaller, lower gallery dots so they don't sit on the product */
   .gallery-dots {
     bottom: 0.25rem;
@@ -4159,37 +4169,44 @@ a.sub-chip {
   transform: scale(1.08);
 }
 
-/* phone: a smaller button that tucks away while the page scrolls down, and
-   room under the footer so its last line is never behind it */
+/* phone: no floating button (it covered card corners) — the panel opens from
+   the top menu as a sheet from the bottom of the screen */
 @media (max-width: 760px) {
-  .a11y-root {
-    bottom: 0.85rem;
-    left: 0.75rem;
-    transition: transform 0.25s ease;
+  .a11y-root.is-phone {
+    inset: 0;
+    z-index: 95;
   }
-  .a11y-root.is-tucked {
-    transform: translateX(calc(-100% - 1rem));
+  .a11y-veil {
+    position: absolute;
+    inset: 0;
+    background: rgba(43, 36, 64, 0.38);
   }
-  .a11y-btn {
-    width: 2.55rem;
-    height: 2.55rem;
-    border-width: 2px;
+  .a11y-root.is-phone .a11y-panel {
+    position: absolute;
+    inset: auto 0 0 0;
+    width: auto;
+    border-width: 2.5px 0 0;
+    border-radius: 1.2rem 1.2rem 0 0;
+    padding: 1.1rem 1.25rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
+    gap: 0.8rem;
   }
-  .a11y-btn svg {
-    width: 19px;
-    height: 19px;
+  .a11y-root.is-phone .a11y-row {
+    min-height: 44px;
   }
-  .footer-bottom {
-    padding-bottom: 3.4rem;
+  .a11y-close {
+    position: absolute;
+    top: 0.6rem;
+    inset-inline-end: 0.8rem;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: var(--card);
+    font-weight: 800;
+    font-size: 1rem;
   }
-}
-@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
-  .a11y-root {
-    transition: none;
-  }
-}
-html.a11y-no-motion .a11y-root {
-  transition: none;
 }
 
 .a11y-panel {

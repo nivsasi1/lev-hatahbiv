@@ -58,6 +58,28 @@
   font-size: 2.2667rem;
   line-height: 1;
 }
+/* "נגישות" — opens the accessibility sheet; sits beside the close button */
+.sm-a11y {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  margin-inline-start: auto;
+  margin-inline-end: 0.4rem;
+  padding: 0 0.85rem 0 0.7rem;
+  border: 2px solid var(--ink);
+  border-radius: 2rem;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9333rem;
+  font-weight: 800;
+}
+.sm-a11y svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+}
 .sm-close {
   width: 44px;
   height: 44px;

@@ -43,36 +43,31 @@ export const A11yWidget = () => {
 
   const set = (patch: Partial<Prefs>) => setPrefs((p) => ({ ...p, ...patch }));
 
-  // On a phone the button would sit on top of card buttons and footer links
-  // while the page scrolls under it, so it tucks away while scrolling down and
-  // comes back on any scroll up, near the top, or while it holds focus.
+  // On a phone there is no floating button — wherever it sat it covered the
+  // corner of a card. The panel opens from the "נגישות" button in the top
+  // menu (an "lh-open-a11y" event) as a sheet from the bottom of the screen.
   const phone = useMediaQuery(PHONE);
-  const rootRef = useRef<HTMLDivElement>(null);
-  const [tucked, setTucked] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!phone) {
-      setTucked(false);
-      return;
-    }
-    let lastY = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      const dy = y - lastY;
-      if (Math.abs(dy) < 8) return;
-      lastY = y;
-      const focused = rootRef.current?.contains(document.activeElement);
-      setTucked(dy > 0 && y > 120 && !focused);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [phone]);
+    const openIt = () => setOpen(true);
+    window.addEventListener("lh-open-a11y", openIt);
+    return () => window.removeEventListener("lh-open-a11y", openIt);
+  }, []);
+  // the phone sheet: focus its first control, and Escape closes it
+  useEffect(() => {
+    if (!phone || !open) return;
+    panelRef.current?.querySelector<HTMLElement>("button, input")?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [phone, open]);
+
+  if (phone && !open) return null;
 
   return (
-    <div
-      ref={rootRef}
-      className={`a11y-root${tucked && !open ? " is-tucked" : ""}`}
-      onFocusCapture={() => setTucked(false)}
-    >
+    <div className={`a11y-root${phone ? " is-phone" : ""}`}>
+      {phone && <div className="a11y-veil" aria-hidden="true" onClick={() => setOpen(false)} />}
+      {!phone && (
       <button
         className="a11y-btn"
         onClick={() => setOpen((v) => !v)}
@@ -88,10 +83,16 @@ export const A11yWidget = () => {
           />
         </svg>
       </button>
+      )}
 
       {open && (
-        <div className="a11y-panel" role="dialog" aria-label="הגדרות נגישות">
+        <div className="a11y-panel" role="dialog" aria-label="הגדרות נגישות" ref={panelRef}>
           <b className="a11y-title">נגישות</b>
+          {phone && (
+            <button type="button" className="a11y-close" aria-label="סגירת הגדרות הנגישות" onClick={() => setOpen(false)}>
+              ✕
+            </button>
+          )}
           <div className="a11y-row">
             <span>גודל טקסט</span>
             <div className="a11y-seg">

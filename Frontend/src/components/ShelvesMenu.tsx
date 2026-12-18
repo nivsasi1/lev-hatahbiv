@@ -116,6 +116,25 @@ export const ShelvesMenu = ({ open, onClose }: Props) => {
           <h2 id="sm-title" className="display">
             המדפים
           </h2>
+          {/* the accessibility settings live here on a phone (a floating
+              button would cover the corner of a card) */}
+          <button
+            type="button"
+            className="sm-a11y"
+            onClick={() => {
+              onClose();
+              window.dispatchEvent(new Event("lh-open-a11y"));
+            }}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="5" r="2.2" fill="currentColor" />
+              <path
+                d="M4 8.5 Q 12 11 20 8.5 L19.4 10.6 Q14 12 13.5 13 L15.5 20 L13.4 20.6 L12 15.5 L10.6 20.6 L8.5 20 L10.5 13 Q10 12 4.6 10.6 Z"
+                fill="currentColor"
+              />
+            </svg>
+            נגישות
+          </button>
           <button
             type="button"
             className="sm-close"

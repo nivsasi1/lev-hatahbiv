@@ -18,13 +18,17 @@ import { ProductThumb } from "../components/ProductThumb";
 import { ProductArt } from "../components/ProductArt";
 import { Splat } from "../components/Splat";
 import { usePageMeta, categoryTitle, titleFor, breadcrumbLd } from "../lib/seo";
+import { PHONE, useMediaQuery } from "../lib/useMediaQuery";
 import "./price-range.css";
+import "./category-phone.css";
 
 // Category hub: sub-category tiles instead of an 800-item wall.
 export const CategoryPage = () => {
   const { slug } = useParams();
   const category = getCategory(slug ?? "");
   const all = productsByCategory(slug ?? "");
+  const phone = useMediaQuery(PHONE);
+  const [introOpen, setIntroOpen] = useState(false);
 
   usePageMeta({
     title: category ? categoryTitle(category.name) : titleFor("מדף לא נמצא"),
@@ -68,6 +72,32 @@ export const CategoryPage = () => {
           <p>
             {category.blurb} · {all.length} מוצרים
           </p>
+          {/* phone: what's on the shelf in a few lines (three, until opened) */}
+          {phone && category.intro && (() => {
+            // the first sentence always; the rest stays in the page (for
+            // search engines) but folded until "עוד על המדף"
+            const cut = category.intro.indexOf(". ") + 1;
+            const lead = cut > 0 ? category.intro.slice(0, cut) : category.intro;
+            const more = cut > 0 ? category.intro.slice(cut).trim() : "";
+            return (
+              <div className={`cat-intro${introOpen ? " open" : ""}`}>
+                <p>
+                  {lead}
+                  {more && (
+                    <>
+                      {" "}
+                      <span className="cat-intro-more">{more}</span>
+                    </>
+                  )}
+                </p>
+                {more && (
+                  <button type="button" aria-expanded={introOpen} onClick={() => setIntroOpen((v) => !v)}>
+                    {introOpen ? "פחות" : "עוד על המדף"}
+                  </button>
+                )}
+              </div>
+            );
+          })()}
         </div>
       </section>
 
@@ -143,6 +173,10 @@ export const SubCategoryPage = () => {
   // the handle used last sits on top, so two handles that meet can always be
   // pulled apart again
   const [topThumb, setTopThumb] = useState<"min" | "max">("max");
+  // phone: series chips, sort and price fold away under one "סינון ומיון"
+  // button so the products start near the top of the screen
+  const phone = useMediaQuery(PHONE);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   useEffect(() => {
     setSort("default");
@@ -150,6 +184,7 @@ export const SubCategoryPage = () => {
     setPriceMin(0);
     setPriceMax(null);
     setTopThumb("max");
+    setFiltersOpen(false);
   }, [slug, sub]);
 
   // Infinite scroll. The sentinel node is kept in state, not a ref, so the
@@ -259,6 +294,7 @@ export const SubCategoryPage = () => {
   const shown = paged.slice(0, limit);
   const remaining = paged.length - shown.length;
   const cheapest = Math.min(...all.map(finalPrice));
+  const activeFilters = (third ? 1 : 0) + (priceActive ? 1 : 0) + (sort !== "default" ? 1 : 0);
 
   return (
     <main className="page-main">
@@ -280,7 +316,48 @@ export const SubCategoryPage = () => {
       </section>
 
       <section className="shell cat-products">
-        <div className="filter-bar">
+        {phone && (
+          <div className="filter-fold">
+            <button
+              type="button"
+              className={`filter-fold-btn${filtersOpen ? " open" : ""}`}
+              aria-expanded={filtersOpen}
+              aria-controls="shelf-filters"
+              onClick={() => setFiltersOpen((v) => !v)}
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              >
+                <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
+                <circle cx="16" cy="6" r="2" />
+                <circle cx="10" cy="12" r="2" />
+                <circle cx="18" cy="18" r="2" />
+              </svg>
+              סינון ומיון
+              {activeFilters > 0 && <span className="filter-fold-n">{activeFilters}</span>}
+            </button>
+            {third && (
+              <Link
+                to={{ search: "" }}
+                replace
+                className="filter-fold-chip"
+                aria-label={`הסרת הסינון ${third}`}
+                onClick={() => setLimit(PAGE_SIZE)}
+              >
+                {third} ✕
+              </Link>
+            )}
+            <span className="filter-fold-count">{filtered.length} מוצרים</span>
+          </div>
+        )}
+        {/* folded on a phone until opened — still in the page, so the series
+            links stay crawlable */}
+        <div id="shelf-filters" className={`filter-bar${phone && !filtersOpen ? " is-folded" : ""}`}>
           {showThirds && (
             <div className="sub-chips">
               {/* real links (not buttons) so crawlers can discover every series shelf */}

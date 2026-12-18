@@ -401,6 +401,12 @@ export default ({ cursorFx }: { cursorFx?: any }) => {
                     <td>{h.time}</td>
                   </tr>
                 ))}
+                {phone && (
+                  <tr>
+                    <td>שבת</td>
+                    <td>סגור</td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </div>

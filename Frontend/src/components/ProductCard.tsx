@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { Product, getCategory, finalPrice, shekel, salePct, variantPricesVary } from "../data/catalog";
 import { useCart } from "../context/cart-context";
 import { ProductThumb } from "./ProductThumb";
+import { cardSpec } from "../lib/productFacts";
+import { cardZoom } from "../lib/imageZoom";
 
 const badgeClass = (badge: string) =>
   badge === "חדש" ? "new" : badge === "רב מכר" ? "hit" : "";
@@ -42,16 +44,21 @@ const CardGallery = ({ product }: { product: Product }) => {
       onTouchStart={start}
       onTouchEnd={stop}
     >
-      {imgs.map((src, i) => (
+      {imgs.map((src, i) => {
+        // phone only (App.css): zoom past a photo's white margin
+        const zoom = cardZoom(src);
+        return (
         <img
           key={src}
           src={src}
           alt={i === 0 ? product.name : ""}
           loading="lazy"
-          className={i === active ? "on" : ""}
+          className={`${i === active ? "on" : ""}${zoom ? " zoom" : ""}`}
+          style={zoom as any}
           onError={() => setImgs((prev) => prev.filter((s) => s !== src))}
         />
-      ))}
+        );
+      })}
       <span className="gallery-dots" aria-hidden="true">
         {imgs.map((_, i) => (
           <i key={i} className={i === active ? "on" : ""} />
@@ -75,13 +82,9 @@ export const ProductCard = ({ product }: { product: Product }) => {
   // the options differ in price
   const needsChoice = !!product.variants?.length;
   const fromPrice = variantPricesVary(product);
-  // the brand / series under the name ("דניאל סמית שפופרת" under "Viridian -
-  // Series 2"). Shown on phones only (CSS); skipped when it's the catch-all
-  // "כללי" or the name already says it.
-  const series =
-    product.third && product.third !== "כללי" && !product.name.toLowerCase().includes(product.third.toLowerCase())
-      ? product.third
-      : "";
+  // the brand / series and size under the name ("MTN94 · 400 מ"ל"). Shown on
+  // phones only (CSS); leaves out the catch-all "כללי" and what the name says.
+  const spec = cardSpec(product);
 
   const onAdd = (e: any) => {
     if (product.soldOut) {
@@ -118,9 +121,18 @@ export const ProductCard = ({ product }: { product: Product }) => {
         )}
         {product.soldOut && <div className="oos-strip">אזל מהמלאי</div>}
       </div>
-      <div className={`body${series ? " has-series" : ""}`}>
+      <div className={`body${spec.length ? " has-series" : ""}`}>
         <span className="name">{product.name}</span>
-        {series && <span className="p-series">{series}</span>}
+        {spec.length > 0 && (
+          <span className="p-series">
+            {spec.map((t, i) => (
+              <span key={t}>
+                {i > 0 && " · "}
+                <bdi>{t}</bdi>
+              </span>
+            ))}
+          </span>
+        )}
         <div className="foot">
           <span className={`price-tag ${product.salePrice ? "on-sale" : ""}`}>
             {product.salePrice && (

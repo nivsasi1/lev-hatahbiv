@@ -1,0 +1,119 @@
+/* phone-only bits of the category pages. The markup renders on a phone only;
+   the media query keeps the rules from ever touching a wide screen. */
+@media (max-width: 760px) {
+  /* the short paragraph under a category's title: its first sentence until opened */
+  .cat-intro {
+    margin-top: 0.55rem;
+  }
+
+  .cat-hero .cat-intro p {
+    margin: 0;
+    font-size: 0.9333rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .cat-intro-more {
+    display: none;
+  }
+
+  .cat-intro.open .cat-intro-more {
+    display: inline;
+  }
+
+  .cat-intro button {
+    margin-top: 0.2rem;
+    padding: 0.25rem 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--purple);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    cursor: pointer;
+  }
+}
+
+/* phone shelf page: one "סינון ומיון" row instead of chips + sort + price
+   stacked above the products; opening it shows them as before */
+@media (max-width: 760px) {
+  .filter-fold {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1.1rem 0 0.9rem;
+    min-width: 0;
+  }
+
+  .filter-fold-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex: none;
+    min-height: 42px;
+    padding: 0 1rem;
+    border: 2px solid var(--ink);
+    border-radius: 2rem;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.9333rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .filter-fold-btn.open {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .filter-fold-btn svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .filter-fold-n {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.3rem;
+    height: 1.3rem;
+    padding: 0 0.3rem;
+    border-radius: 1rem;
+    background: var(--purple);
+    color: #fff;
+    font-size: 0.75rem;
+  }
+
+  .filter-fold-chip {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0.3em 0.85em;
+    border-radius: 2rem;
+    background: var(--purple);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .filter-fold-count {
+    margin-inline-start: auto;
+    flex: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  .filter-bar.is-folded {
+    display: none;
+  }
+
+  /* opened: sits right under the button row */
+  .filter-fold + .filter-bar {
+    margin-top: 0;
+  }
+}

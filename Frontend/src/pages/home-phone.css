@@ -141,8 +141,25 @@
 /* each piece stays whole; a narrow screen breaks between them */
 .hm-today-addr,
 .hm-today-state,
-.hm-today-hours {
+.hm-today-hours,
+.hm-today-tel {
   white-space: nowrap;
+}
+.hm-today a {
+  color: inherit;
+  text-decoration: none;
+}
+.hm-today-tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--purple) !important;
+  font-weight: 800;
+}
+.hm-today-tel svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
 }
 .hm-today-when {
   text-align: center;

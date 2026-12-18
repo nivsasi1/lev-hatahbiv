@@ -23,6 +23,7 @@ import { trackViewItem } from "../data/analytics";
 import { PHONE, useMediaQuery } from "../lib/useMediaQuery";
 import { ProductPhone } from "./ProductPhone";
 import "./product-lightbox.css";
+import { productAbout } from "../lib/productFacts";
 
 export const ProductPage = () => {
   const { id } = useParams();
@@ -103,7 +104,8 @@ export const ProductPage = () => {
           productLd({
             id: product.id,
             name: product.name,
-            description: product.description,
+            // the series' short description stands in where the product has none
+            description: productAbout(product) || undefined,
             price: finalPrice(product),
             img: product.img,
             soldOut: product.soldOut,

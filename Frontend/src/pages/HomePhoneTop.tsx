@@ -141,16 +141,13 @@ export const HomePhoneTop = () => {
               איך מגיעים
             </a>
           </div>
-          {/* where and when, before anyone has to scroll: tapping it brings up the
-              visit card with the whole week's hours, Waze and Google Maps */}
-          <a
-            href={store.waze}
-            target="_blank"
-            rel="noreferrer"
-            className={`hm-today${today.open ? " is-open" : ""}`}
-            onClick={toVisit as any}
-          >
-            <span className="hm-today-addr">{store.address}</span>
+          {/* where, when and how to call, before anyone has to scroll: the
+              address brings up the visit card (whole week's hours, Waze,
+              Google Maps); the number dials */}
+          <div className={`hm-today${today.open ? " is-open" : ""}`}>
+            <a className="hm-today-addr" href={store.waze} target="_blank" rel="noreferrer" onClick={toVisit as any}>
+              {store.address}
+            </a>
             <span className="hm-today-when">
               <span className="hm-today-state">
                 <i aria-hidden="true" />
@@ -159,7 +156,21 @@ export const HomePhoneTop = () => {
               </span>{" "}
               {today.hours && <span className="hm-today-hours">{today.hours}</span>}
             </span>
-          </a>
+            <a className="hm-today-tel" href={`tel:${store.phone}`} aria-label={`התקשרו לחנות ${store.phone}`}>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
+              </svg>
+              <bdi dir="ltr">{store.phone}</bdi>
+            </a>
+          </div>
         </div>
       </section>
 

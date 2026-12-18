@@ -181,6 +181,43 @@
   text-underline-offset: 0.15em;
 }
 
+.pp-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 1rem;
+  margin: 0.55rem 0 0;
+  font-size: 0.9333rem;
+  color: var(--ink-soft);
+}
+.pp-facts b {
+  font-weight: 800;
+  color: var(--ink);
+}
+.pp-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 800;
+}
+.pp-stock i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+}
+.pp-stock.in {
+  color: #23744a;
+}
+.pp-stock.in i {
+  background: #2f9e5b;
+}
+.pp-stock.out {
+  color: var(--red);
+}
+.pp-stock.out i {
+  background: var(--red);
+}
+
 .pp-price {
   display: flex;
   align-items: center;
@@ -661,12 +698,6 @@ p.pp-buy.off {
   .pp-buy > span[aria-hidden] {
     display: none;
   }
-}
-
-/* keep the accessibility button clear of the bar (its height is measured and
-   published as --pp-bar-h) */
-body:has(.pp-bar) .a11y-root {
-  bottom: calc(var(--pp-bar-h, 4.9rem) + 0.75rem);
 }
 
 .pp a:focus-visible,

@@ -16,6 +16,7 @@ import {
   variantPricesVary,
 } from "../data/catalog";
 import { ProductThumb } from "../components/ProductThumb";
+import { productAbout, productSize, sizeLabel } from "../lib/productFacts";
 import "./product-phone.css";
 
 /* ---------------------------------------------------------------------------
@@ -119,7 +120,6 @@ export const ProductPhone = ({
 }: Props) => {
   const trackRef = useRef<HTMLDivElement>(null);
   const zoomRef = useRef<HTMLButtonElement>(null);
-  const barRef = useRef<HTMLDivElement>(null);
 
   const selVariant = getVariant(product, variantKey);
   const unitFull = selVariant ? selVariant.price : product.price;
@@ -161,21 +161,6 @@ export const ProductPhone = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lightbox]);
 
-  // the bar's height → --pp-bar-h, so the accessibility button floats above it
-  useEffect(() => {
-    const bar = barRef.current;
-    const root = document.documentElement;
-    if (!bar || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() =>
-      root.style.setProperty("--pp-bar-h", `${bar.offsetHeight}px`)
-    );
-    ro.observe(bar);
-    return () => {
-      ro.disconnect();
-      root.style.removeProperty("--pp-bar-h");
-    };
-  }, []);
-
   // ---- options ----
   const variants = product.variants ?? [];
   const asColors = variants.length > 0 && variants.every((v) => v.swatch);
@@ -194,8 +179,11 @@ export const ProductPhone = ({
   const chipPrices = variantPricesVary(product);
 
   const series = product.third && product.third !== "כללי" ? product.third : null;
-  // line breaks inside a description are kept; stray ones at its ends are not
-  const description = (product.description || "").trim();
+  // line breaks inside a description are kept; stray ones at its ends are not.
+  // A product with none of its own gets its series' short description.
+  const description = productAbout(product);
+  const size = productSize(product);
+  const outNow = !!product.soldOut || selSoldOut;
 
   return (
     <main className="page-main pp">
@@ -306,6 +294,19 @@ export const ProductPhone = ({
             </span>
           )}
         </div>
+
+        {/* stock + size as words, not only on the photo */}
+        <p className="pp-facts">
+          <span className={`pp-stock ${outNow ? "out" : "in"}`}>
+            <i aria-hidden="true" />
+            {outNow ? "אזל מהמלאי" : "במלאי"}
+          </span>
+          {size && (
+            <span>
+              {sizeLabel(product, size)}: <b>{size.text}</b>
+            </span>
+          )}
+        </p>
 
         {variants.length > 0 && (
           <div className="pp-options">
@@ -484,7 +485,7 @@ export const ProductPhone = ({
 
       {children}
 
-      <div className="pp-bar" ref={barRef}>
+      <div className="pp-bar">
         {product.soldOut ? (
           <>
             <span className="pp-bar-out">אזל מהמלאי</span>
