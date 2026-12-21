@@ -23,7 +23,7 @@ import { trackViewItem } from "../data/analytics";
 import { PHONE, useMediaQuery } from "../lib/useMediaQuery";
 import { ProductPhone } from "./ProductPhone";
 import "./product-lightbox.css";
-import { productAbout } from "../lib/productFacts";
+import { productAbout, shownName } from "../lib/productFacts";
 
 export const ProductPage = () => {
   const { id } = useParams();
@@ -362,7 +362,7 @@ export const ProductPage = () => {
               ‹{" "}
               <Link to={subPath(product.category, product.sub)}>{product.sub}</Link>
             </div>
-            <h1 className="display">{product.name}</h1>
+            <h1 className="display">{shownName(product.name)}</h1>
             {product.description && (
               <div className="desc-wrap">
                 <p

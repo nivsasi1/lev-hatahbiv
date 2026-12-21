@@ -218,6 +218,103 @@
   background: var(--red);
 }
 
+/* series / opacity / pigments, parsed from the description */
+.pp-specs {
+  margin: 0.7rem 0 0;
+  border: 1.5px solid #e3dccb;
+  border-radius: 12px;
+  background: var(--card);
+  overflow: hidden;
+}
+.pp-specs div {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.pp-specs div + div {
+  border-top: 1px solid #eee6d6;
+}
+.pp-specs dt {
+  flex: none;
+  width: 6.2rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.pp-specs dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+/* "כדאי להוסיף" — a short sideways row of companions */
+.pp-pairs {
+  margin: 1.4rem 0 0;
+}
+.pp-pairs h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.1333rem;
+  font-weight: 800;
+}
+.pp-pairs-row {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: -1rem;
+  padding: 0.1rem 1rem 0.4rem;
+}
+.pp-pairs-row::-webkit-scrollbar {
+  display: none;
+}
+.pp-pair {
+  flex: none;
+  width: 8.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.5rem;
+  border: 1.5px solid #e3dccb;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+}
+.pp-pair-img {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+.pp-pair-img img,
+.pp-pair-img svg {
+  position: absolute;
+  inset: 0.25rem;
+  width: calc(100% - 0.5rem);
+  height: calc(100% - 0.5rem);
+  object-fit: contain;
+}
+.pp-pair-name {
+  font-size: 0.8333rem;
+  font-weight: 700;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
+}
+.pp-pair-price {
+  font-size: 0.9333rem;
+  font-weight: 800;
+  color: var(--purple);
+}
+
 .pp-price {
   display: flex;
   align-items: center;

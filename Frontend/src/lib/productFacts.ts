@@ -73,13 +73,51 @@ export const sizeLabel = (p: Product, size: ProductSize) => {
   return "משקל";
 };
 
+// A name to display: in an RTL line a size right after an English word
+// ("Aquamarine, 236 מ״ל") is pulled into the English run and lands on the
+// wrong side. An invisible right-to-left mark after the English word keeps
+// the number with its Hebrew unit. Display only — the stored name is as typed.
+export const shownName = (name: string) => name.replace(/([A-Za-z)])(\s*[,·]\s*\d)/g, "$1\u200F$2");
+
+// A card's name. Titles written for search put the line first and the shade
+// after a dash — "צבע שמן ארטיסט וויליאמסבורג Williamsburg — Cadmium Lemon,
+// 37 מ״ל" — and on a card that clamps to two lines the shade is what got cut
+// off. A card shows the part after the dash; the series line under it (phones)
+// and the shelf it sits on say the rest. The full title stays everywhere else.
+export const cardName = (p: Product) => {
+  const at = p.name.indexOf(" — ");
+  if (at < 0 || !p.third || p.third === "כללי") return shownName(p.name);
+  const tail = p.name.slice(at + 3).trim();
+  return shownName(tail || p.name);
+};
+
+// The professional details a painter checks, as typed in descriptions such as
+// "סדרה: 4 אטימות: שקוף פיגמנטים: PY35 – …" or "סדרה: 4 | עמידות לאור: מצוינת".
+const SPEC_KEYS = ["סדרה", "אטימות", "פיגמנטים", "פיגמנט", "עמידות לאור"] as const;
+export const productSpecs = (p: Product): { label: string; value: string }[] => {
+  const text = (p.description || "").replace(/\s+/g, " ");
+  const rx = new RegExp(`(${SPEC_KEYS.join("|")})\\s*:\\s*`, "g");
+  const hits: { key: string; at: number; from: number }[] = [];
+  for (let m = rx.exec(text); m; m = rx.exec(text)) hits.push({ key: m[1], at: m.index, from: m.index + m[0].length });
+  const out: { label: string; value: string }[] = [];
+  hits.forEach((h, i) => {
+    const end = i + 1 < hits.length ? hits[i + 1].at : text.length;
+    const value = text.slice(h.from, end).split("|")[0].trim().replace(/[.,;|]+$/, "").trim();
+    const label = h.key === "פיגמנט" ? "פיגמנטים" : h.key;
+    if (!value || /^n\/?a$/i.test(value) || out.some((o) => o.label === label)) return;
+    out.push({ label, value });
+  });
+  return out;
+};
+
 // The brand / series line on a card: ["MTN94", "400 מ"ל"]. Leaves out what
 // the name already says, and the catch-all "כללי". Parts, not one string, so
 // each can be direction-isolated (a Latin name next to "400 מ"ל" otherwise
 // reorders into "400 · MTN94 מ"ל").
 export const cardSpec = (p: Product): string[] => {
+  const shown = cardName(p);
   const series =
-    p.third && p.third !== "כללי" && !p.name.toLowerCase().includes(p.third.toLowerCase())
+    p.third && p.third !== "כללי" && !shown.toLowerCase().includes(p.third.toLowerCase())
       ? p.third
       : "";
   const size = productSize(p);

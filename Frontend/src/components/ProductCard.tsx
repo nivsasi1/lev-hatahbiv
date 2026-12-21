@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Product, getCategory, finalPrice, shekel, salePct, variantPricesVary } from "../data/catalog";
 import { useCart } from "../context/cart-context";
 import { ProductThumb } from "./ProductThumb";
-import { cardSpec } from "../lib/productFacts";
+import { cardName, cardSpec } from "../lib/productFacts";
 import { cardZoom } from "../lib/imageZoom";
 
 const badgeClass = (badge: string) =>
@@ -122,7 +122,7 @@ export const ProductCard = ({ product }: { product: Product }) => {
         {product.soldOut && <div className="oos-strip">אזל מהמלאי</div>}
       </div>
       <div className={`body${spec.length ? " has-series" : ""}`}>
-        <span className="name">{product.name}</span>
+        <span className="name">{cardName(product)}</span>
         {spec.length > 0 && (
           <span className="p-series">
             {spec.map((t, i) => (

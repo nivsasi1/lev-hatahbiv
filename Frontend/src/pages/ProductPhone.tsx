@@ -4,6 +4,7 @@ import {
   Category,
   Product,
   COURIER_PRICE,
+  finalPrice,
   FREE_SHIPPING_FROM,
   REDUCED_SHIPPING_FROM,
   REDUCED_SHIPPING_PRICE,
@@ -16,7 +17,8 @@ import {
   variantPricesVary,
 } from "../data/catalog";
 import { ProductThumb } from "../components/ProductThumb";
-import { productAbout, productSize, sizeLabel } from "../lib/productFacts";
+import { cardName, shownName, productAbout, productSize, productSpecs, sizeLabel } from "../lib/productFacts";
+import { pairsWith } from "../lib/pairsWith";
 import "./product-phone.css";
 
 /* ---------------------------------------------------------------------------
@@ -184,6 +186,8 @@ export const ProductPhone = ({
   const description = productAbout(product);
   const size = productSize(product);
   const outNow = !!product.soldOut || selSoldOut;
+  const specs = productSpecs(product);
+  const pairs = pairsWith(product);
 
   return (
     <main className="page-main pp">
@@ -262,7 +266,7 @@ export const ProductPhone = ({
         </div>
 
         <h1 className="pp-title" dir="auto">
-          {product.name}
+          {shownName(product.name)}
         </h1>
         {series && (
           <p className="pp-series">
@@ -301,12 +305,27 @@ export const ProductPhone = ({
             <i aria-hidden="true" />
             {outNow ? "אזל מהמלאי" : "במלאי"}
           </span>
+          {!outNow && (
+            <span>{product.pickupOnly ? "לאיסוף מהחנות" : `משלוח ${store.courierEta}`}</span>
+          )}
           {size && (
             <span>
               {sizeLabel(product, size)}: <b>{size.text}</b>
             </span>
           )}
         </p>
+
+        {/* series, opacity, pigments… — what a painter checks before buying */}
+        {specs.length > 0 && (
+          <dl className="pp-specs">
+            {specs.map((s) => (
+              <div key={s.label}>
+                <dt>{s.label}</dt>
+                <dd dir="auto">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
 
         {variants.length > 0 && (
           <div className="pp-options">
@@ -404,6 +423,25 @@ export const ProductPhone = ({
               </div>
             )}
           </div>
+        )}
+
+        {pairs.length > 0 && (
+          <section className="pp-pairs" aria-labelledby="pp-pairs-title">
+            <h2 id="pp-pairs-title">כדאי להוסיף</h2>
+            <div className="pp-pairs-row">
+              {pairs.map((q) => (
+                <Link key={q.id} to={`/product/${q.id}`} className="pp-pair">
+                  <span className="pp-pair-img">
+                    <ProductThumb product={q} />
+                  </span>
+                  <span className="pp-pair-name">{cardName(q)}</span>
+                  <span className="pp-pair-price">
+                    <bdi dir="ltr">{shekel(finalPrice(q))}</bdi>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
         )}
 
         <ul className="pp-info" aria-label="משלוח, איסוף והחזרות">

@@ -12,6 +12,7 @@ import {
   seriesOfShelf,
   shelfPicksOf,
   shelfTitleOf,
+  shelfIntroOf,
 } from "../data/catalog";
 import { ProductCard } from "../components/ProductCard";
 import { ProductThumb } from "../components/ProductThumb";
@@ -22,13 +23,39 @@ import { PHONE, useMediaQuery } from "../lib/useMediaQuery";
 import "./price-range.css";
 import "./category-phone.css";
 
+// The short paragraph under a phone page's title: its first sentence always;
+// the rest stays in the page (for search engines) but folded until opened.
+const IntroFold = ({ text }: { text: string }) => {
+  const [open, setOpen] = useState(false);
+  const cut = text.indexOf(". ") + 1;
+  const lead = cut > 0 ? text.slice(0, cut) : text;
+  const more = cut > 0 ? text.slice(cut).trim() : "";
+  return (
+    <div className={`cat-intro${open ? " open" : ""}`}>
+      <p>
+        {lead}
+        {more && (
+          <>
+            {" "}
+            <span className="cat-intro-more">{more}</span>
+          </>
+        )}
+      </p>
+      {more && (
+        <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+          {open ? "פחות" : "עוד על המדף"}
+        </button>
+      )}
+    </div>
+  );
+};
+
 // Category hub: sub-category tiles instead of an 800-item wall.
 export const CategoryPage = () => {
   const { slug } = useParams();
   const category = getCategory(slug ?? "");
   const all = productsByCategory(slug ?? "");
   const phone = useMediaQuery(PHONE);
-  const [introOpen, setIntroOpen] = useState(false);
 
   usePageMeta({
     title: category ? categoryTitle(category.name) : titleFor("מדף לא נמצא"),
@@ -73,31 +100,7 @@ export const CategoryPage = () => {
             {category.blurb} · {all.length} מוצרים
           </p>
           {/* phone: what's on the shelf in a few lines (three, until opened) */}
-          {phone && category.intro && (() => {
-            // the first sentence always; the rest stays in the page (for
-            // search engines) but folded until "עוד על המדף"
-            const cut = category.intro.indexOf(". ") + 1;
-            const lead = cut > 0 ? category.intro.slice(0, cut) : category.intro;
-            const more = cut > 0 ? category.intro.slice(cut).trim() : "";
-            return (
-              <div className={`cat-intro${introOpen ? " open" : ""}`}>
-                <p>
-                  {lead}
-                  {more && (
-                    <>
-                      {" "}
-                      <span className="cat-intro-more">{more}</span>
-                    </>
-                  )}
-                </p>
-                {more && (
-                  <button type="button" aria-expanded={introOpen} onClick={() => setIntroOpen((v) => !v)}>
-                    {introOpen ? "פחות" : "עוד על המדף"}
-                  </button>
-                )}
-              </div>
-            );
-          })()}
+          {phone && category.intro && <IntroFold text={category.intro} />}
         </div>
       </section>
 
@@ -215,10 +218,13 @@ export const SubCategoryPage = () => {
   // a series shelf (?third=) is its own indexable page: own title/description/breadcrumb,
   // listed in the sitemap, and the target of the old Wix collection redirects
   const thirdCount = third ? all.filter((p) => p.third === third).length : 0;
+  const intro = shelfIntroOf(slug ?? "", sub, third, third ? thirdCount : all.length);
   usePageMeta({
     title: category ? titleFor(`${third ?? sub} — ${category.name}`) : titleFor("מדף לא נמצא"),
     description: category
-      ? third
+      ? intro
+        ? intro
+        : third
         ? `${third} — ${sub} במדף ${category.name}: ${thirdCount} מוצרים בלב התחביב, חנות ציוד אמנות ברחובות מאז 1985.`
         : `${sub} במדף ${category.name} — ${all.length} מוצרים בלב התחביב, חנות ציוד אמנות ברחובות מאז 1985.`
       : undefined,
@@ -312,6 +318,7 @@ export const SubCategoryPage = () => {
           <p>
             {all.length} מוצרים · החל מ־{shekel(cheapest)}
           </p>
+          {phone && intro && <IntroFold key={intro} text={intro} />}
         </div>
       </section>
 

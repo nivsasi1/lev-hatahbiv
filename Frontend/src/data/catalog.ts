@@ -561,6 +561,25 @@ export const store = {
   courierEta: "בפחות משבוע", // home delivery, as promised at checkout ("… מגיעה בפחות משבוע")
 };
 
+// A short paragraph for the top of a shelf page (key "<category>/<shelf>") or a
+// series view on it (key: the series name, as in ?third=), in the words people
+// search with. "{n}" becomes the number of products. Shown on phones.
+export const shelfIntros: Record<string, string> = {
+  "hobby/צבעי בד/טקסטיל":
+    "צבעים לבדים לטאי־דאי, לחידוש בגדים ולציור על בד: צבעי RIT לצביעת בדים טבעיים וסינתטיים, צבעי טקסטיל ומשי של Jacquard ו־Javana, Marabu ו־SoSoft. משלוח לכל הארץ ואיסוף חינם מהחנות ברחובות.",
+  "RIT טבעי":
+    "צבע לבדים RIT לטאי־דאי, לחידוש בגדים ולצביעת בדים טבעיים — כותנה, פשתן, צמר ומשי. בקבוק אחד צובע עד כ־1 ק״ג בד יבש, בדלי, בסיר או במכונת הכביסה. משלוח לכל הארץ ואיסוף חינם מרחובות.",
+  "RIT סינטטי":
+    "צבע לבדים RIT סינתטי (DyeMore) לפוליאסטר, ניילון ואקריליק — לחידוש בגדים, לטאי־דאי ולתלבושות. צובעים בסיר נירוסטה על הכיריים, בקבוק אחד לכ־1 ק״ג בד. משלוח לכל הארץ ואיסוף חינם מרחובות.",
+  Williamsburg:
+    "צבעי שמן ארטיסט וויליאמסבורג Williamsburg — צבעים מקצועיים בעבודת יד, בריכוז פיגמנט גבוה, בשפופרות 37 מ״ל. {n} גוונים, ובכל דף מוצר הסדרה, האטימות והפיגמנטים. משלוח לכל הארץ ואיסוף חינם מרחובות.",
+};
+
+export const shelfIntroOf = (cat: string, sub: string, series: string | null, count: number) => {
+  const text = (series && shelfIntros[series]) || (!series && shelfIntros[`${cat}/${sub}`]) || "";
+  return text.replace("{n}", String(count));
+};
+
 // חוגים וסדנאות — מתקיימים בחנות (מתוך האתר הישן)
 export const workshops = {
   intro:

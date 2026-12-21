@@ -21,6 +21,7 @@ import { AdminBell } from "./AdminBell";
 import { ShelvesMenu } from "./ShelvesMenu";
 import { PHONE, useMediaQuery } from "../lib/useMediaQuery";
 import "./header-phone.css";
+import { shownName } from "../lib/productFacts";
 
 // Walk up from `el` to the nearest ancestor that establishes a containing block
 // for position:fixed descendants (an element with transform/filter/perspective/
@@ -461,7 +462,7 @@ export const Header = () => {
                     <span className="thumb">
                       <ProductThumb product={p} />
                     </span>
-                    <span>{p.name}</span>
+                    <span>{shownName(p.name)}</span>
                     <span className="price">{shekel(finalPrice(p))}</span>
                   </Link>
                 ))}
