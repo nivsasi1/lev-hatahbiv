@@ -5,7 +5,7 @@
     "name": "Liquin Fine Detail Medium ליקווין פיין דיטייל 250 מ\"ל",
     "description": "<p dir=\"rtl\">מדיום נוזלי לצבעי שמן&nbsp; מתייבש בחצי הזמן לעומת שמן פשתן.</p><p dir=\"rtl\">גימור חצי מבריק</p><p dir=\"rtl\">מרכך ולכן מאריך את משיכת הצבע.</p><p dir=\"rtl\">מעלים את סימני משיחות המכחול.</p><p dir=\"rtl\">מעולה לציור מדוייק</p>",
     "img": "733145_25c4fb5044334a01a20ada0a9771e04d~mv2.jpg",
-    "price": 59.9,
+    "price": 77.8,
     "visible": true,
     "discountMode": "PERCENT",
     "discountValue": 0,
@@ -13,8 +13,12 @@
     "category": "צבעים לאמנות",
     "sub_cat": "מדיומים לציור",
     "third_level": "עזרים ומדיומים לצבע שמן",
-    "updatedAt": "2026-11-04T15:24:19.673Z",
-    "noCoupon": true
+    "updatedAt": "2026-12-23T15:17:25.274Z",
+    "noCoupon": true,
+    "searchKeywords": "",
+    "sku": "884955016596",
+    "variantLabel": "",
+    "variants": []
   },
   {
     "_id": "66844bfdf2e4e8f57277033a",
