@@ -807,6 +807,19 @@ async function computeCart(
   return { ok: true, lines, subtotal, discount, shipping, total, couponCode, deliveryKey };
 }
 
+// PayMe's `installments`: 102–112 = the buyer picks, up to the last two digits.
+// Cards only — Bit / Apple Pay / Google Pay stay a single payment.
+const UP_TO_3_INSTALLMENTS = "103";
+const SINGLE_PAYMENT = "1";
+const INSTALLMENTS_REFUSED = 351;
+
+type PaymeSale = {
+  status_code?: number;
+  status_error_code?: number;
+  sale_url?: string;
+  payme_sale_id?: string;
+};
+
 // POST /api/checkout { items:[{id,name?,qty}], delivery, couponCode?, payer }
 // -> creates a D1 order + a PayMe sale, returns { url } (the hosted payment page).
 async function checkout(request: Request, env: Env, db: DB): Promise<Response> {
@@ -886,23 +899,30 @@ async function checkout(request: Request, env: Env, db: DB): Promise<Response> {
     // PayMe's page instead of coming back to their cart
     cancel_url: `${origin}/cart`,
     sale_payment_method: "multi", // card + Bit + Apple/Google Pay (per enabled services)
-    installments: "1",
     language: "he",
     sale_name: payer.name,
     sale_mobile: payer.phone,
     ...(payer.email ? { sale_email: payer.email } : {}),
   };
 
-  let sale: any = null;
-  try {
-    const res = await fetch(`${paymeBase(env)}/generate-sale`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload),
-    });
-    sale = await res.json().catch(() => null);
-  } catch {
-    sale = null;
+  const generateSale = async (installments: string) => {
+    try {
+      const res = await fetch(`${paymeBase(env)}/generate-sale`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...payload, installments }),
+      });
+      return await res.json<PaymeSale>();
+    } catch {
+      return null;
+    }
+  };
+
+  let sale = await generateSale(UP_TO_3_INSTALLMENTS);
+  // 351 = PayMe refused the installments value: sell in one payment rather than
+  // lose the order.
+  if (sale?.status_error_code === INSTALLMENTS_REFUSED) {
+    sale = await generateSale(SINGLE_PAYMENT);
   }
 
   // payme_sale_id is REQUIRED, not optional: the whole paid-gate (callback match
@@ -934,6 +954,18 @@ type PaidCheck = "paid" | "unpaid" | "unknown";
 // `detail` is a short, secret-free trace of what PayMe answered — surfaced via
 // /api/order-status?debug=1 so a stuck order can be diagnosed without log access.
 type PaidProbe = { verdict: PaidCheck; detail: string };
+
+// An installment sale is reported as a first payment + N-1 equal ones. PayMe
+// doesn't document whether transaction_price is then the full amount, so the
+// paid-gate also accepts a schedule that adds up to the exact order total.
+function installmentsTotal(tx: Record<string, unknown>): number | null {
+  const count = Number(tx.sale_installments);
+  if (!(count > 1)) return null;
+  return (
+    Number(tx.transaction_first_payment) +
+    Number(tx.transaction_periodical_payment) * (count - 1)
+  );
+}
 
 // PayMe's public v1.0 reference documents NO sale-status endpoint; the name
 // `get-transactions` comes from PayMe support. So we try the plausible shapes and
@@ -1010,7 +1042,7 @@ async function probePayMeSale(
         if (exact) return { verdict: "paid", detail: `${c.path}:completed:no-price:${keys}` };
         return { verdict: "unknown", detail: `${c.path}:no-price:${keys}` };
       }
-      if (price !== order.total) {
+      if (price !== order.total && installmentsTotal(tx) !== order.total) {
         return { verdict: "unpaid", detail: `${c.path}:price=${price}!=${order.total}` };
       }
       return { verdict: "paid", detail: `${c.path}:completed` };

@@ -110,7 +110,7 @@ const validateShip = (s: Ship, needed: boolean): { errors: ShipErrors; clean: Sh
 };
 
 // what PayMe's page offers for this account (sale_payment_method "multi")
-const PAY_METHODS = ["ויזה", "מאסטרקארד", "Apple Pay", "Google Pay", "Bit", "סליקה מאובטחת PayMe"];
+const PAY_METHODS = ["ויזה", "מאסטרקארד", "Apple Pay", "Google Pay", "Bit", "עד 3 תשלומים באשראי", "סליקה מאובטחת PayMe"];
 
 const Icon = {
   arrowBack: (
