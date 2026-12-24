@@ -283,7 +283,8 @@ launch: set the 2 secrets, deploy, run the sandbox test matrix, then swap to liv
   `sale_callback_url` (our webhook), `sale_return_url` (browser redirect),
   `sale_payment_method` (**use `"multi"`** → one page with card + Bit + Apple Pay +
   Google Pay, per enabled services; or `"credit-card"`), `installments` (`"1"`, or
-  `"103/106/109/112"` for an up-to range), `language` `"he"`, optional buyer fields
+  `"103/106/109/112"` for an up-to range; **we send `"103"`** = up to 3, all orders,
+  no ניכיון, decided 2026-12-24; falls back to `"1"` on error 351), `language` `"he"`, optional buyer fields
   + `items[]`. (`market_fee` is a marketplace thing — omit for a single seller.)
 - Response: `status_code` (0 ok), `sale_url` (**hosted page → redirect the shopper**),
   `payme_sale_id`, `payme_sale_code`, `price`, `transaction_id`.
