@@ -100,7 +100,9 @@ const SPEC_KEYS = ["נפח", "סדרה", "אטימות", "פיגמנטים", "פ
 // these also open whole sentences elsewhere ("נפח: 400 מ"ל. כל בקבוקון…"): a fact only when short
 const SHORT_SPECS = ["נפח", "גימור"];
 export const productSpecs = (p: Product): { label: string; value: string }[] => {
-  const text = (p.description || "").replace(/\s+/g, " ");
+  // The catalogue also stores HTML descriptions. Strip tags before checking
+  // short values so a closing paragraph tag cannot hide or pollute the finish.
+  const text = (p.description || "").replace(/<\/?[a-z][^>]*>/gi, " ").replace(/\s+/g, " ");
   const rx = new RegExp(`(${SPEC_KEYS.join("|")})\\s*:\\s*`, "g");
   const hits: { key: string; at: number; from: number }[] = [];
   for (let m = rx.exec(text); m; m = rx.exec(text)) hits.push({ key: m[1], at: m.index, from: m.index + m[0].length });
