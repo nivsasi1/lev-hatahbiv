@@ -15,6 +15,7 @@ import { NewsletterDialog } from "./components/NewsletterDialog";
 import { ConsentBanner } from "./components/ConsentBanner";
 import { HomePage } from "./pages/HomePage";
 import { CategoryPage, SubCategoryPage } from "./pages/CategoryPage";
+import { BrandPage } from "./pages/BrandPage";
 import { ProductPage } from "./pages/ProductPage";
 import { CartPage } from "./pages/CartPage";
 import { SalePage } from "./pages/SalePage";
@@ -101,6 +102,7 @@ const router = createBrowserRouter(
         { path: "/", element: <HomePage /> },
         { path: "/category/:slug", element: <CategoryPage /> },
         { path: "/category/:slug/:sub", element: <SubCategoryPage /> },
+        { path: "/brand/:slug", element: <BrandPage /> },
         { path: "/product/:id", element: <ProductPage /> },
         { path: "/cart", element: <CartPage /> },
         { path: "/sale", element: <SalePage /> },

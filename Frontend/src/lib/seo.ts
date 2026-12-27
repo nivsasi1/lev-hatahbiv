@@ -130,6 +130,7 @@ export const productLd = (p: {
   img?: string;
   soldOut?: boolean;
   sku?: string;
+  brand?: string;
 }) => ({
   "@context": "https://schema.org",
   "@type": "Product",
@@ -140,7 +141,8 @@ export const productLd = (p: {
   // a numeric barcode is a GTIN — the property Google matches products by
   ...(p.sku && /^\d{13}$/.test(p.sku) ? { gtin13: p.sku } : {}),
   ...(p.sku && /^\d{8}$/.test(p.sku) ? { gtin8: p.sku } : {}),
-  brand: { "@type": "Brand", name: store.name },
+  ...(p.sku && /^\d{12}$/.test(p.sku) ? { gtin12: p.sku } : {}),
+  brand: { "@type": "Brand", name: p.brand ?? store.name },
   offers: {
     "@type": "Offer",
     url: absUrl(`/product/${p.id}`),

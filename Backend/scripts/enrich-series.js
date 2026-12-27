@@ -6,10 +6,15 @@
 //   Williamsburg "צבע שמן ארטיסט וויליאמסבורג Williamsburg — Cadmium Lemon, 37 מ״ל"
 //                (its description — series, opacity, pigments — is kept) +
 //                both Hebrew spellings as hidden search terms
+//   Golden Heavy Body "צבע אקריליק גולדן Heavy Body — Titanium White 59 מ״ל" +
+//                a description that ends in the spec line + a missing swatch photo
+//   Golden Fluid "צבע אקריליק גולדן Fluid — Cerulean Blue Deep 30 מ״ל"
+//                (the shade names follow Golden's own spelling)
 //
 // Only a product whose name still has the OLD shape is renamed, so a second
 // run changes nothing, and a name the manager has since edited by hand is left
-// alone. Prices, photos, stock and the series (third_level) are never touched.
+// alone. Prices, stock and the series (third_level) are never touched, and an
+// existing photo is never replaced.
 // Bulk writes keep updatedAt as it was (not an edit the manager made).
 //
 //   node scripts/enrich-series.js           # dry run against Atlas: prints the plan
@@ -77,6 +82,9 @@ const RIT_SYNTH_ABOUT = (shade) =>
 const WB_OLD = /^Williamsburg צבע שמן (.+?) - 37 מ״ל\s*$/;
 const WB_TERMS = ["וויליאמסבורג", "ויליאמסבורג", "Golden Artist Colors"];
 
+// ---------- Golden acrylics: Heavy Body 2 fl oz = 59 ml, Fluid 1 fl oz = 30 ml ----------
+const golden = require("./golden-colors");
+
 // what each series becomes; null = leave the field as it is
 const RULES = [
   {
@@ -110,6 +118,24 @@ const RULES = [
     description: () => null,
     keywords: WB_TERMS,
   },
+  {
+    series: golden.HEAVY_BODY,
+    name: (p) => {
+      const c = golden.heavyBody(p.name);
+      return c ? `צבע אקריליק גולדן Heavy Body — ${c.name} 59 מ״ל` : null;
+    },
+    description: (p) => golden.heavyBodyAbout(golden.heavyBody(p.name)),
+    swatch: (p) => golden.heavyBody(p.name)?.swatch,
+  },
+  {
+    series: golden.FLUID,
+    name: (p) => {
+      const shade = golden.fluidShade(p.name);
+      return shade ? `צבע אקריליק גולדן Fluid — ${shade} 30 מ״ל` : null;
+    },
+    // its own text stays, with the shade spelled as in the new title
+    description: (p) => p.description?.replace(/(בגוון )[^.<]+/, `$1${golden.fluidShade(p.name)}`) ?? null,
+  },
 ];
 
 const addTerms = (existing, terms) => {
@@ -131,6 +157,9 @@ const planFor = (p) => {
   if (set.name) {
     const description = rule.description(p, set.name);
     if (description && description !== p.description) set.description = description;
+    // a second photo, only for a product that has just the one
+    const swatch = rule.swatch?.(p);
+    if (swatch && p.img && !p.img.includes(";")) set.img = `${p.img};${swatch}`;
   }
   if (rule.keywords) {
     const kw = addTerms(p.searchKeywords, rule.keywords);
@@ -151,7 +180,7 @@ const main = async () => {
     if (!process.env.DB_URL) throw new Error("DB_URL is not set");
     await mongoose.connect(process.env.DB_URL);
     products = await Product.find({ third_level: { $in: RULES.map((r) => r.series) } })
-      .select("name description third_level searchKeywords")
+      .select("name description third_level searchKeywords img")
       .lean();
     console.log(`source: MongoDB (${products.length} products in ${RULES.map((r) => r.series).join(", ")})`);
   }
@@ -173,11 +202,14 @@ const main = async () => {
       console.log(`  ${p.name}`);
       if (set.name) console.log(`    → ${set.name}`);
       if (set.description) console.log(`    + description (${set.description.length} chars)`);
+      if (set.img) console.log("    + swatch photo");
       if (set.searchKeywords) console.log(`    + keywords: ${set.searchKeywords}`);
     }
   }
-  const sample = plan.find(({ set }) => set.description);
-  if (sample) console.log(`\nsample description (${sample.set.name}):\n${sample.set.description}`);
+  for (const r of RULES) {
+    const sample = plan.find(({ p, set }) => p.third_level === r.series && set.description);
+    if (sample) console.log(`\nsample description (${sample.set.name}):\n${sample.set.description}`);
+  }
   if (untouched.length) {
     console.log(`\n${untouched.length} left as they are (already done, or a name that doesn't follow the old pattern):`);
     for (const p of untouched.slice(0, 40)) console.log(`  - ${p.name}`);

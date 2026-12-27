@@ -12,7 +12,7 @@ export type SeoMap = {
   fallback: Record<string, string>; // wix product slug -> "410" | "/category/..." | "/search?q=..."
   collections: Record<string, string>; // wix collection slug -> "/category/<cat>/<sub>[?third=]"
   paths: Record<string, string>; // "/<wix page path>" -> "/..." | "410"
-  routes?: { categories: string[]; subs: string[] }; // what the SPA can render ("<cat>/<sub-slug>")
+  routes?: { categories: string[]; subs: string[]; brands?: string[] }; // what the SPA can render ("<cat>/<sub-slug>")
 };
 
 type SeoEnv = { ASSETS: Fetcher; CANONICAL_HOST?: string };
@@ -82,6 +82,7 @@ const SPA_ROUTES: RegExp[] = [
   /^\/$/,
   /^\/category\/[^/]+(\/[^/]+)?\/?$/,
   /^\/product\/[^/]+\/?$/,
+  /^\/brand\/[^/]+\/?$/,
   /^\/(cart|sale|manage|accessibility|terms|returns|shipping|privacy|contact|thank-you|search|workshops)\/?$/,
   /^\/designs(\/[a-z])?\/?$/,
 ];
@@ -98,6 +99,8 @@ export function isDeadSpaRoute(pathname: string, map: SeoMap | null, knownProduc
   const path = pathname.replace(/\/+$/, "");
   let m = path.match(/^\/product\/([^/]+)$/);
   if (m) return !knownProduct(safeDecode(m[1]));
+  m = path.match(/^\/brand\/([^/]+)$/);
+  if (m && map?.routes?.brands) return !map.routes.brands.includes(safeDecode(m[1]));
   m = path.match(/^\/category\/([^/]+)(?:\/([^/]+))?$/);
   if (m && map?.routes) {
     const cat = m[1];

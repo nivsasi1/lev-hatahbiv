@@ -2,6 +2,7 @@ import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   getProduct,
+  brandOf,
   getCategory,
   getVariant,
   linePrice,
@@ -110,6 +111,7 @@ export const ProductPage = () => {
             img: product.img,
             soldOut: product.soldOut,
             sku: product.sku,
+            brand: brandOf(product)?.name,
           }),
           breadcrumbLd([
             { name: "ראשי", path: "/" },

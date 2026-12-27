@@ -74,10 +74,13 @@ export const sizeLabel = (p: Product, size: ProductSize) => {
 };
 
 // A name to display: in an RTL line a size right after an English word
-// ("Aquamarine, 236 מ״ל") is pulled into the English run and lands on the
+// ("Aquamarine, 236 מ״ל", "Titanium White 59 מ״ל") is pulled into the English run and lands on the
 // wrong side. An invisible right-to-left mark after the English word keeps
 // the number with its Hebrew unit. Display only — the stored name is as typed.
-export const shownName = (name: string) => name.replace(/([A-Za-z)])(\s*[,·]\s*\d)/g, "$1\u200F$2");
+export const shownName = (name: string) =>
+  name
+    .replace(/([A-Za-z)])(\s*[,·]\s*\d|\s+\d+ מ״ל)/g, "$1\u200F$2")
+    .replace(/(\d) (?=מ״ל)/g, "$1\u00A0"); // and the two never split across lines
 
 // A card's name. Titles written for search put the line first and the shade
 // after a dash — "צבע שמן ארטיסט וויליאמסבורג Williamsburg — Cadmium Lemon,
@@ -93,7 +96,9 @@ export const cardName = (p: Product) => {
 
 // The professional details a painter checks, as typed in descriptions such as
 // "סדרה: 4 אטימות: שקוף פיגמנטים: PY35 – …" or "סדרה: 4 | עמידות לאור: מצוינת".
-const SPEC_KEYS = ["סדרה", "אטימות", "פיגמנטים", "פיגמנט", "עמידות לאור"] as const;
+const SPEC_KEYS = ["נפח", "סדרה", "אטימות", "פיגמנטים", "פיגמנט", "עמידות לאור", "גימור"] as const;
+// these also open whole sentences elsewhere ("נפח: 400 מ"ל. כל בקבוקון…"): a fact only when short
+const SHORT_SPECS = ["נפח", "גימור"];
 export const productSpecs = (p: Product): { label: string; value: string }[] => {
   const text = (p.description || "").replace(/\s+/g, " ");
   const rx = new RegExp(`(${SPEC_KEYS.join("|")})\\s*:\\s*`, "g");
@@ -104,6 +109,7 @@ export const productSpecs = (p: Product): { label: string; value: string }[] => 
     const end = i + 1 < hits.length ? hits[i + 1].at : text.length;
     const value = text.slice(h.from, end).split("|")[0].trim().replace(/[.,;|]+$/, "").trim();
     const label = h.key === "פיגמנט" ? "פיגמנטים" : h.key;
+    if (SHORT_SPECS.includes(h.key) && value.length > 12) return;
     if (!value || /^n\/?a$/i.test(value) || out.some((o) => o.label === label)) return;
     out.push({ label, value });
   });
@@ -156,5 +162,5 @@ export const productAbout = (p: Product) => {
   const own = (p.description || "").trim();
   if (own) return own;
   const about = SERIES_ABOUT[p.third];
-  return about ? about(p.name.trim()) : "";
+  return about ? about(p.name.replace(/^.* — /, "").trim()) : "";
 };

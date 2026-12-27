@@ -24,6 +24,7 @@ const topics = read(join(here, "seo", "topic-map.json"));
 // degrade it to the search fallback instead.
 const ids = new Set(products.map((p) => p.id));
 const CATEGORY_SLUGS = ["paints", "hobby", "drawing", "brushes", "paper", "easels", "craft", "fiber", "jewelry"];
+const BRANDS = ["golden"]; // the /brand/<slug> pages — keep in sync with `brands` in src/data/catalog.ts
 // shelves that exist right now — a manager rename in /manage must not leave a 301 pointing
 // at an empty shelf, so every /category/... target is re-validated and degraded if needed
 const shelves = new Set(), series = new Set();
@@ -60,7 +61,7 @@ const redirects = {
   collections: liveCollections,
   paths: livePaths,
   // what the SPA can actually render — the Worker answers 404 for anything else under these prefixes
-  routes: { categories: CATEGORY_SLUGS, subs: [...shelves].sort() },
+  routes: { categories: CATEGORY_SLUGS, subs: [...shelves].sort(), brands: BRANDS },
 };
 const redirectsPath = join(here, "..", "public", "seo-redirects.json");
 writeFileSync(redirectsPath, JSON.stringify(redirects));
@@ -92,6 +93,7 @@ const latest = products.map((p) => p.updated ?? "").sort().at(-1) || new Date().
 const lines = [
   url("/", { lastmod: latest, priority: "1.0", changefreq: "weekly" }),
   url("/sale", { lastmod: latest, priority: "0.7", changefreq: "weekly" }),
+  ...BRANDS.map((b) => url(`/brand/${b}`, { lastmod: latest, priority: "0.8", changefreq: "weekly" })),
   ...CATEGORY_SLUGS.map((c) => url(`/category/${c}`, { lastmod: latest, priority: "0.8", changefreq: "weekly" })),
   ...[...subs.entries()]
     .sort()

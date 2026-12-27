@@ -1,5 +1,5 @@
 # Toolbox: search-friendly titles + full descriptions for whole series at once
-# (RIT טבעי, RIT סינטטי, Williamsburg). The rules live in
+# (RIT טבעי, RIT סינטטי, Williamsburg, Golden Heavy Body + Fluid). The rules live in
 # Backend/scripts/enrich-series.js. Dry run by default (prints the plan only);
 # "apply" writes to Atlas and, unless disabled, dispatches publish-catalog.
 # Renames only names still in the old shape, so a second run changes nothing.

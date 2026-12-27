@@ -13,6 +13,7 @@ import {
   shelfPicksOf,
   shelfTitleOf,
   shelfIntroOf,
+  brands,
 } from "../data/catalog";
 import { ProductCard } from "../components/ProductCard";
 import { ProductThumb } from "../components/ProductThumb";
@@ -22,6 +23,7 @@ import { usePageMeta, categoryTitle, titleFor, breadcrumbLd } from "../lib/seo";
 import { PHONE, useMediaQuery } from "../lib/useMediaQuery";
 import "./price-range.css";
 import "./category-phone.css";
+import "./brand.css";
 
 // The short paragraph under a phone page's title: its first sentence always;
 // the rest stays in the page (for search engines) but folded until opened.
@@ -250,8 +252,9 @@ export const SubCategoryPage = () => {
     );
   }
 
+  const inView = third ? all.filter((p) => p.third === third) : all;
+  const shelfBrands = brands.filter((b) => b.sections.some((s) => inView.some(s.match)));
   const showThirds = thirds.length > 1 || (thirds.length === 1 && thirds[0] !== "כללי");
-  const byThird = third ? all.filter((p) => p.third === third) : all;
   // price slider bounds: max product price in this sub, rounded up to ₪10
   const maxPrice = Math.max(10, Math.ceil(Math.max(...all.map(finalPrice)) / 10) * 10);
   const priceHi = priceMax ?? maxPrice;
@@ -263,11 +266,11 @@ export const SubCategoryPage = () => {
       ? priceHi >= maxPrice || (priceMin > 0 && topThumb === "min")
       : topThumb === "min";
   const filtered = priceActive
-    ? byThird.filter((p) => {
+    ? inView.filter((p) => {
         const v = finalPrice(p);
         return v >= priceMin && v <= priceHi;
       })
-    : byThird;
+    : inView;
   // Shelf order = the series in the order the chips show them (the manager's
   // ranking from /manage), catalog order within a series. Without this the grid
   // followed the catalog's own order and putting a brand first in /manage only
@@ -318,7 +321,12 @@ export const SubCategoryPage = () => {
           <p>
             {all.length} מוצרים · החל מ־{shekel(cheapest)}
           </p>
-          {phone && intro && <IntroFold key={intro} text={intro} />}
+          {intro && (phone ? <IntroFold key={intro} text={intro} /> : <p className="shelf-intro">{intro}</p>)}
+          {shelfBrands.map((b) => (
+            <Link key={b.slug} to={`/brand/${b.slug}`} className="brand-link">
+              לכל {b.title} ←
+            </Link>
+          ))}
         </div>
       </section>
 

@@ -34,11 +34,13 @@ const SLIPS = [
   [/ultramarin\b/g, "ultramarine"],
   [/flourescent|flurescent/g, "fluorescent"],
   [/\bfine\b/g, ""], // "(Fine)" on the iridescents is packaging, not colour
-  [/\btitanate\b/g, ""],
+  [/\btitanate\b/g, "titan"], // "Titan Yellow" is Titanate Yellow
 ];
 
 const wordsOf = (name) => {
   let s = String(name ?? "")
+    .replace(/^.*—\s*/, "") // "צבע אקריליק גולדן Heavy Body — Titanium White 59 מ״ל" → the shade
+    .replace(/\s+\d+ מ״ל\s*$/, "")
     .toLowerCase()
     .replace(/['’`.,\-–/()]/g, " ");
   for (const [re, to] of SLIPS) s = s.replace(re, to);
