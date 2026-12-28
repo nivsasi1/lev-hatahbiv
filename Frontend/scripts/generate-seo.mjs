@@ -18,6 +18,7 @@ const productMap = read(join(here, "seo", "wix-product-map.json"));
 const fallback = read(join(here, "seo", "wix-product-fallback.json"));
 const collections = read(join(here, "seo", "collections-map.json"));
 const topics = read(join(here, "seo", "topic-map.json"));
+const duplicates = read(join(here, "seo", "duplicate-products.json")); // hidden copy -> the product that stays
 
 // ---- redirects -------------------------------------------------------------
 // A product that was hidden/deleted after the map was built must not 301 into a 404 —
@@ -55,6 +56,9 @@ const livePaths = Object.fromEntries(
     .filter(([path, t]) => t !== path) // a page that maps to itself is not a redirect (and would loop)
     .map(([k, v]) => [k, liveTarget(v)])
 );
+for (const [copy, keep] of Object.entries(duplicates)) {
+  if (!ids.has(copy) && ids.has(keep)) livePaths[`/product/${copy}`] = `/product/${keep}`;
+}
 const redirects = {
   products: liveProducts,
   fallback: liveFallback,

@@ -1,0 +1,63 @@
+# Toolbox: hide the second copy of products listed twice. The pairs live in
+# Frontend/scripts/seo/duplicate-products.json; a hidden copy's address redirects
+# to the one that stays. Dry run by default (prints the plan only); "apply" writes
+# to Atlas and, unless disabled, dispatches publish-catalog. Hides, never deletes.
+# Requires the DB_URL repository secret.
+name: ops-hide-duplicates
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Hide the copies in the database (off = dry run, prints the plan only)"
+        type: boolean
+        default: false
+      publish:
+        description: "After applying, run publish-catalog so the live site is rebuilt"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  actions: write # dispatches publish-catalog
+
+# never overlap a publish — it dumps the same collection this job writes to
+concurrency:
+  group: publish-catalog
+  cancel-in-progress: false
+
+jobs:
+  hide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install backend deps (mongoose)
+        working-directory: Backend
+        run: npm ci --omit=dev --no-audit --no-fund
+
+      - name: Hide duplicates
+        working-directory: Backend
+        env:
+          DB_URL: ${{ secrets.DB_URL }}
+          APPLY: ${{ inputs.apply }}
+        run: |
+          [ -n "$DB_URL" ] || { echo "::error::DB_URL secret not set (repo Settings → Secrets → Actions)"; exit 1; }
+          if [ "$APPLY" = "true" ]; then
+            node scripts/hide-duplicates.js --apply
+          else
+            node scripts/hide-duplicates.js
+          fi
+
+      - name: Publish catalog (rebuilds the site and its redirects)
+        if: ${{ inputs.apply && inputs.publish }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-catalog.yml --ref main
