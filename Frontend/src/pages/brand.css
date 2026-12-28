@@ -1,0 +1,41 @@
+/* brand pages (/brand/<slug>) and the text at the top of a shelf */
+.brand-intro,
+.cat-hero .shelf-intro {
+  max-width: 46rem;
+}
+
+.cat-hero .brand-intro p,
+.cat-hero .shelf-intro {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.cat-hero .sub-chips {
+  margin: 1.2rem 0 0;
+}
+
+.brand-link {
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-weight: 800;
+  color: var(--purple);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.brand-series {
+  scroll-margin-top: 6rem;
+}
+
+.brand-blurb {
+  margin: -0.4rem 0 1.2rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 760px) {
+  .cat-hero .brand-intro p {
+    font-size: 0.9333rem;
+    line-height: 1.55;
+  }
+}

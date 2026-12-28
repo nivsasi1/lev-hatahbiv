@@ -412,6 +412,64 @@ export const seriesOfShelf = (
   return rankSeries(counts, siteSettings.shelfOrder[shelfKey(catSlug, sub)]);
 };
 
+// ---- brand pages ----
+// One page per brand (/brand/<slug>), gathering its products from every shelf.
+export type BrandSection = {
+  title: string;
+  blurb: string;
+  match: (p: Product) => boolean;
+};
+export type Brand = {
+  slug: string; // keep in sync with BRANDS in scripts/generate-seo.mjs
+  name: string; // as the manufacturer writes it, for the product structured data
+  title: string;
+  color: string;
+  soft: string;
+  description: string; // for search engines
+  intro: string[];
+  aliases: RegExp; // a search word that means this brand
+  sections: BrandSection[];
+};
+
+export const brands: Brand[] = [
+  {
+    slug: "golden",
+    name: "Golden",
+    title: "צבעי גולדן",
+    color: "#c98a1b",
+    soft: "#faf0dd",
+    description:
+      "צבעי גולדן (Golden) בחנות לב התחביב ברחובות: צבע אקריליק Heavy Body ו־Fluid, ג׳לים ומשחות עיצוב. דף לכל גוון עם סדרה, פיגמנטים ואטימות. משלוח לכל הארץ ואיסוף חינם.",
+    intro: [
+      "Golden היא יצרנית אמריקאית של צבעי אקריליק מקצועיים. הצבעים שלה מצטיינים בריכוז פיגמנט גבוה וללא חומרי מילוי, ולכן הגוון נשאר עז גם כשמדללים אותו או מערבבים אותו עם מדיום.",
+      "Heavy Body הוא צבע סמיך וחמאתי ששומר על סימני המכחול והשפכטל. Fluid הוא צבע נוזלי באותה עוצמת פיגמנט, לשכבות דקות, להכתמה ולפרטים. הג׳לים והמשחות משנים את המרקם, השקיפות והברק של שניהם.",
+      "מתאים לאמנים, לסטודנטים לאמנות ולכל מי שרוצה צבע מקצועי. בכל דף גוון מופיעים הסדרה, הפיגמנטים, האטימות והעמידות לאור, ובחנות ברחובות אפשר להתייעץ ולבחור מקרוב.",
+    ],
+    aliases: /^(golden|גולדן)$/i,
+    sections: [
+      {
+        title: "Heavy Body",
+        blurb: "אקריליק סמיך בשפופרת 59 מ״ל",
+        match: (p) => p.third === "GOLDEN HEAVY BODY",
+      },
+      {
+        title: "Fluid",
+        blurb: "אקריליק נוזלי בבקבוק 30 מ״ל",
+        match: (p) => p.third === "Golden Fluid 30ml",
+      },
+      {
+        title: "ג׳לים, משחות ומדיומים",
+        blurb: "לשינוי המרקם, השקיפות והברק",
+        match: (p) => p.sub === "מדיומים לציור" && /\bgolden\b/i.test(p.name),
+      },
+    ],
+  },
+];
+
+export const getBrand = (slug: string) => brands.find((b) => b.slug === slug);
+
+export const brandOf = (p: Product) => brands.find((b) => b.sections.some((s) => s.match(p)));
+
 export type SubSummary = {
   sub: string;
   count: number;
@@ -461,6 +519,17 @@ const hitIn = (tokens: string[], w: string) => {
 export const searchProducts = (query: string) => {
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (words.length === 0) return [];
+  // "גולדן" is a brand, but also a word in brush and pastel names: the brand's
+  // own products lead. A longer phrase found whole in a name ("golden yellow")
+  // is that product's name, and weighs the same.
+  const brand = brands.find((b) => words.some((w) => b.aliases.test(w)));
+  const phrase = words.length > 1 ? words.join(" ") : "";
+  const brandScore = (p: Product) => {
+    if (!brand) return 0;
+    if (phrase && p.name.toLowerCase().includes(phrase)) return 200;
+    const at = brand.sections.findIndex((s) => s.match(p));
+    return at < 0 ? 0 : 200 - at * 50; // in the order of the brand page
+  };
   const scored: { p: Product; score: number; i: number }[] = [];
   products.forEach((p, i) => {
     const catName = categoryBySlug.get(p.category)?.name;
@@ -482,6 +551,7 @@ export const searchProducts = (query: string) => {
       score += hitIn(third, w) === 3 ? 25 : 0;
       score += hitIn(cat, w) === 3 ? 10 : 0;
     }
+    score += brandScore(p);
     if (p.img) score += 3;
     if (p.soldOut) score -= 60;
     scored.push({ p, score, i });
@@ -563,8 +633,14 @@ export const store = {
 
 // A short paragraph for the top of a shelf page (key "<category>/<shelf>") or a
 // series view on it (key: the series name, as in ?third=), in the words people
-// search with. "{n}" becomes the number of products. Shown on phones.
+// search with. "{n}" becomes the number of products.
 export const shelfIntros: Record<string, string> = {
+  "paints/צבע אקריליק":
+    "צבע אקריליק מתייבש מהר, מתדלל במים ומתאים לבד, לנייר ולעץ. צבע סמיך (Heavy Body) שומר על סימני המכחול, וצבע נוזלי (Fluid) או דיו אקרילי מתאימים לשכבות דקות ולפרטים. על המדף סדרות מקצועיות של Golden ו־Rembrandt, צבעי Amsterdam במחיר נוח לסטודנטים ולעבודות גדולות, וגם XTC, Trip Professional ודיו FW. משלוח לכל הארץ ואיסוף חינם מרחובות.",
+  "GOLDEN HEAVY BODY":
+    "צבע אקריליק גולדן Heavy Body, צבע מקצועי וסמיך ששומר על סימני המכחול והשפכטל, בשפופרות 59 מ״ל. {n} מוצרים, ובכל דף גוון הסדרה, הפיגמנטים, האטימות והעמידות לאור. משלוח לכל הארץ ואיסוף חינם מרחובות.",
+  "Golden Fluid 30ml":
+    "צבע אקריליק גולדן Fluid, צבע נוזלי בריכוז פיגמנט גבוה לשכבות דקות, להכתמה ולפרטים, בבקבוקי 30 מ״ל. {n} גוונים, ובכל דף גוון הסדרה, הפיגמנטים והאטימות. משלוח לכל הארץ ואיסוף חינם מרחובות.",
   "hobby/צבעי בד/טקסטיל":
     "צבעים לבדים לטאי־דאי, לחידוש בגדים ולציור על בד: צבעי RIT לצביעת בדים טבעיים וסינתטיים, צבעי טקסטיל ומשי של Jacquard ו־Javana, Marabu ו־SoSoft. משלוח לכל הארץ ואיסוף חינם מהחנות ברחובות.",
   "RIT טבעי":
